@@ -1,7 +1,7 @@
 \documentclass[conference,a4paper]{IEEEtran}
 \usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{newtxtext,newtxmath,microtype,amsmath,booktabs,graphicx,textcomp,xcolor,listings,xurl,adjustbox,cite,placeins}
 \usepackage[hidelinks]{hyperref}\hypersetup{pdftitle={Mass and energy balance of a small alkaline electrolysis plant},pdfauthor={Rajat Kumar}}\urlstyle{same}
-\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{gray!50},commentstyle=\color{gray!80!black},upquote=true}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{gray!50},commentstyle=\color{gray!80!black},upquote=true,showstringspaces=false}
 \emergencystretch=1.5em
 \title{Mass and energy balance of a small alkaline electrolysis plant}
 \author{\IEEEauthorblockN{Rajat Kumar}\IEEEauthorblockA{M.Sc. student in Power Engineering\\Brandenburg University of Technology Cottbus-Senftenberg, Germany\\\url{https://github.com/errajat060/alkaline-electrolysis-plant-balance}\\27 December 2026}}
@@ -57,8 +57,10 @@ A cold start from 25 \textdegree C to 80 \textdegree C takes 38 minutes at full 
 GAMS and Python were also used to find the current density with the lowest hydrogen cost at 5000 full-load hours. At the mean German day-ahead price of 2025, 89.3 EUR/MWh, it is 3698 A/m\textsuperscript{2} with 7.55 EUR/kg. With electricity at 40 EUR/MWh it rises to 5600 A/m\textsuperscript{2}: cheap power favours a small stack that is driven hard.
 \begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figures/fig3_warm_up.png}\caption{Warm-up from 25 \textdegree C.}\end{figure}
 
+The best current density depends strongly on the power price and on the running hours, so GAMS solved 20 combinations. At 40 EUR/MWh and 4000 hours the optimum is 6282 A/m\textsuperscript{2}; at 120 EUR/MWh and 8000 hours it is 2494 A/m\textsuperscript{2}. A plant that runs often on expensive power should be large and gently loaded. For the three cheapest cases with few hours the optimum sits at the limit of 8000 A/m\textsuperscript{2}, more than three times the nominal current, where the voltage curve is an extrapolation.
+
 \section{Verification}
-The mass balance (water in = hydrogen + oxygen) closes to rounding. Python and MATLAB agree for all twelve load points within a relative difference of $10^{-6}$. The GAMS optimum and the Python grid search differ by less than 2 A/m\textsuperscript{2} and $10^{-5}$ EUR/kg. The tests in the repository repeat these comparisons.
+The mass balance (water in = hydrogen + oxygen) closes to rounding. Python and MATLAB agree for all twelve load points within a relative difference of $10^{-6}$. The GAMS optimum and the Python grid search differ by less than 2 A/m\textsuperscript{2} and $10^{-5}$ EUR/kg. The cold start was solved a second time with the MATLAB solver ode45, which adapts its time step. Its warm-up times agree with the fixed steps in Python within 0.5 \%. The tests in the repository repeat these comparisons.
 \section{Limitations}
 The voltage curve and the Faraday curve come from two different sources and were not measured on the same stack. No measured plant data were available, so the plant results are not validated. The vapour pressure of pure water is used instead of that of 31 \% KOH, gas crossover is not modelled, and the cost per electrode area is an assumption. The absolute costs should therefore be read as an example.
 \section{Conclusion}
@@ -82,7 +84,14 @@ All code, input data and results are in the repository named above under the MIT
 \end{thebibliography}
 \clearpage\onecolumn\appendices
 \section{MATLAB Code}
+\subsection{Main model}
 \lstinputlisting[language=Matlab]{../matlab/model.m}
+\subsection{Further study}
+\lstinputlisting[language=Matlab]{../matlab/explore.m}
+
 \section{GAMS Code}
+\subsection{Main model}
 \lstinputlisting{../gams/model.gms}
+\subsection{Further study}
+\lstinputlisting{../gams/explore.gms}
 \end{document}

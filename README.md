@@ -2,9 +2,22 @@
 
 **Rajat Kumar**, M.Sc. student in Power Engineering, BTU Cottbus-Senftenberg
 
-[Read the paper (PDF)](paper/paper.pdf) · [Open the notebook](notebook.ipynb)
+[Read the paper (PDF)](paper/paper.pdf) · [Open the notebook](notebook.ipynb) · [Excel calculator](results/calculator.xlsx) · [Setup guide](SETUP.md)
 
-The question comes from the public thesis topics of the Chair of Thermal Energy Technology at BTU Cottbus-Senftenberg: *Modellierung der Stoff- und Energiebilanzen einer alkalischen Elektrolyse-Anlage* ([list of topics](https://www.b-tu.de/fg-thermische-energietechnik/lehre/abschlussarbeiten)). This is an independent working paper. It is not peer reviewed, and it is not a publication of the university or the chair.
+![Animation of the main result](figures/animation.gif)
+
+## New to the topic? Start here
+
+An electrolyzer splits water into hydrogen and oxygen with electricity. Not all of the electricity ends up in the hydrogen: some becomes heat. This study follows every kilowatt-hour through a small plant and shows when the heat is a problem, when it is useful, and at which load the plant works best.
+
+**Guess first:** Is an electrolyzer most efficient at full power?
+
+<details>
+<summary>Show the answer</summary>
+
+No. This plant needs the least electricity per kilogram at about 29 % load. But below 53 % load it cools down and needs a heater, so the best point on paper is not the best point in practice.
+
+</details>
 
 ## Results
 
@@ -14,28 +27,44 @@ The question comes from the public thesis topics of the Chair of Thermal Energy 
 
 ![Main result](figures/fig2_energy_flows.png)
 
-## The same model in three programs
+## One question, several programs
 
 | Program | File | Job |
 |---|---|---|
-| Python (NumPy, SciPy with HiGHS, pandas) | [python/model.py](python/model.py) | main model, all figures |
-| MATLAB R2026b | [matlab/model.m](matlab/model.m) | independent calculation, own figure |
+| Python (NumPy, SciPy, pandas) | [python/model.py](python/model.py) | main model |
+| Python (Matplotlib) | [python/run_all.py](python/run_all.py), [python/animate.py](python/animate.py) | figures and animation |
+| MATLAB R2026b | [matlab/model.m](matlab/model.m) | independent calculation |
+| MATLAB R2026b | [matlab/explore.m](matlab/explore.m) | cold start solved with ode45 |
 | GAMS 55 | [gams/model.gms](gams/model.gms) | optimization |
+| GAMS 55 | [gams/explore.gms](gams/explore.gms) | 20 combinations of power price and running hours |
+| Excel | [results/calculator.xlsx](results/calculator.xlsx) | change an input, see the result, no code needed |
 | Jupyter | [notebook.ipynb](notebook.ipynb) | short guided tour |
+| LaTeX | [paper/paper.tex](paper/paper.tex) | paper |
 
-The tests compare the results of all three programs.
+The [tests](tests) check that the programs agree.
+
+## Data
+
+The CSV and JSON files in `results/` were produced by the programs in this repository and may be reused under the MIT licence. Input values taken from other people are cited where they are used; my own assumptions are marked as assumed in the tables of the paper.
 
 ## Run it
 
 ```bash
 pip install -r requirements.txt
 python python/run_all.py
+python python/animate.py
 python -m pytest tests
 ```
 
-In MATLAB run `matlab/model.m`. In GAMS open the folder `gams` and run `model.gms`; the free demo licence is enough.
+In MATLAB run `matlab/model.m` and `matlab/explore.m`; no toolbox is needed. In GAMS open the folder `gams` and run the two `.gms` files; the free demo licence is enough. New to these programs? The [setup guide](SETUP.md) explains every step.
 
-## Work from BTU Cottbus-Senftenberg that this study builds on or relates to
+## Where the question comes from
+
+It is based on the public thesis topics of the Chair of Thermal Energy Technology at BTU Cottbus-Senftenberg: *Modellierung der Stoff- und Energiebilanzen einer alkalischen Elektrolyse-Anlage* ([list of topics](https://www.b-tu.de/fg-thermische-energietechnik/lehre/abschlussarbeiten)). This is an independent working paper. It is not peer reviewed, and it is not a publication of the university or the chair.
+
+## Thanks to the authors this work relies on
+
+### BTU Cottbus-Senftenberg
 
 - N. P. Sakkas, F. Gillung, K. Thummar, R. Abang, and L. Röntzsch, "Advanced pressurized alkaline water electrolysis at high temperatures up to 130 °C," *International Journal of Hydrogen Energy*, vol. 149, Art. no. 150075, 2025, doi: 10.1016/j.ijhydene.2025.150075. https://doi.org/10.1016/j.ijhydene.2025.150075
 - F. Gillung, H. S. Dhanani, K. Thummar, B. Bonfanti, A. Ramunni, R. Thür, and L. Röntzsch, "Experimental evaluation of state-of-the-art electrode and separator materials under advanced alkaline water electrolysis operation conditions," *International Journal of Hydrogen Energy*, vol. 267, Art. no. 156997, 2026, doi: 10.1016/j.ijhydene.2026.156997. https://doi.org/10.1016/j.ijhydene.2026.156997
@@ -43,7 +72,7 @@ In MATLAB run `matlab/model.m`. In GAMS open the folder `gams` and run `model.gm
 - K. Danila, P. Kunz, and L. Röntzsch, "Dynamic Operation of Low‐Temperature Electrolyzer Systems in Modular Large‐Scale Chemical Plants," *Chemie Ingenieur Technik*, vol. 97, pp. 525–535, 2025, doi: 10.1002/cite.202400140. https://doi.org/10.1002/cite.202400140
 - A. Reimann, P. Kohlenbach, L. Röntzsch, and C. Schneider, "Neural network-based model predictive control for waste heat recovery from PEM electrolysis with heat pumps," *Energy Conversion and Management*, vol. 356, Art. no. 121305, 2026, doi: 10.1016/j.enconman.2026.121305. https://doi.org/10.1016/j.enconman.2026.121305
 
-## Other sources
+### Other sources
 
 - BTU Cottbus-Senftenberg, Chair of Thermal Energy Technology (2026). Topics for theses (in German), page dated 26.03.2026. https://www.b-tu.de/fg-thermische-energietechnik/lehre/abschlussarbeiten
 - O. Ulleberg, "Modeling of advanced alkaline electrolyzers: a system simulation approach," *International Journal of Hydrogen Energy*, vol. 28, pp. 21–33, 2003, doi: 10.1016/s0360-3199(02)00033-2. https://doi.org/10.1016/s0360-3199(02)00033-2
@@ -56,7 +85,14 @@ In MATLAB run `matlab/model.m`. In GAMS open the folder `gams` and run `model.gm
 
 ## Limits
 
-See the section *Limitations* in the paper. Assumed inputs are marked as assumed in its tables.
+See the section *Limitations* in the paper.
+
+## The other studies in this series
+
+- [How much pressure should an AEM electrolysis stack deliver?](https://github.com/errajat060/high-pressure-aem-stack-design)
+- [Which metal hydride pair compresses hydrogen best with low-grade heat?](https://github.com/errajat060/metal-hydride-compressor-screening)
+- [Pipeline or on-site electrolysis? Hydrogen for a 100 MW consumer in south-west Germany](https://github.com/errajat060/hydrogen-pipeline-vs-onsite-germany)
+- [What is a flexible electrolyzer worth on the German electricity market of 2025?](https://github.com/errajat060/electrolyzer-day-ahead-market-2025)
 
 ## Licence
 
