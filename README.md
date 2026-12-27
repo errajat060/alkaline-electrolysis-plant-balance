@@ -25,7 +25,7 @@ Want to understand the calculation? The [lesson](LESSON.md) builds it up step by
 
 ## Results
 
-- Full load needs 58.9 kWh/kg; the best point is 51.2 kWh/kg at 29 % load
+- Full load needs 58.9 kWh/kg; the best point, heater included, is 53.2 kWh/kg at 53 % load
 - Below 53 % load the stack needs a heater to stay at 80 °C
 - At full load 10.0 kWh of heat per kg hydrogen leaves with the cooling water
 
@@ -96,8 +96,8 @@ It is based on the public thesis topics of the Chair of Thermal Energy Technolog
 - BTU Cottbus-Senftenberg, Chair of Thermal Energy Technology (2026). Topics for theses (in German), page dated 26.03.2026. https://www.b-tu.de/fg-thermische-energietechnik/lehre/abschlussarbeiten
 - O. Ulleberg, "Modeling of advanced alkaline electrolyzers: a system simulation approach," *International Journal of Hydrogen Energy*, vol. 28, pp. 21–33, 2003, doi: 10.1016/s0360-3199(02)00033-2. https://doi.org/10.1016/s0360-3199(02)00033-2
 - R. L. LeRoy, C. T. Bowen, and D. J. LeRoy, "The Thermodynamics of Aqueous Water Electrolysis," *Journal of The Electrochemical Society*, vol. 127, pp. 1954–1962, 1980, doi: 10.1149/1.2130044. https://doi.org/10.1149/1.2130044
-- Qi, R., Li, J., Lin, J., Song, Y., Wang, J., Cui, Q., Qiu, Y., Tang, M., Wang, J. (2022). Design of the PID temperature controller for an alkaline electrolysis system with time delays. arXiv:2210.00801. https://arxiv.org/abs/2210.00801
-- Cantisani, N., Ritschel, T. K. S., Thilker, C. A., Madsen, H., Jørgensen, J. B. (2022). Modeling, scientific computing and optimal control for renewable energy systems with storage. arXiv:2212.08842. https://arxiv.org/abs/2212.08842
+- R. Qi, J. Li, J. Lin, Y. Song, J. Wang, Q. Cui, Y. Qiu, M. Tang, and J. Wang, "Design of the PID temperature controller for an alkaline electrolysis system with time delays," 2022, arXiv:2210.00801. https://arxiv.org/abs/2210.00801
+- N. Cantisani, T. K. S. Ritschel, C. A. Thilker, H. Madsen, and J. B. Jørgensen, "Modeling, scientific computing and optimal control for renewable energy systems with storage," 2022, arXiv:2212.08842. https://arxiv.org/abs/2212.08842
 - M. Sánchez, E. Amores, D. Abad, L. Rodríguez, and C. Clemente-Jul, "Aspen Plus model of an alkaline electrolysis system for hydrogen production," *International Journal of Hydrogen Energy*, vol. 45, pp. 3916–3929, 2020, doi: 10.1016/j.ijhydene.2019.12.027. https://doi.org/10.1016/j.ijhydene.2019.12.027
 - S. Pöyhönen, A. Ibáñez-Rioja, G. Sakas, A. Kosonen, V. Ruuskanen, P. Kauranen, J. Ahola, J. Kiilavuo, and A. Krimer, "Dynamic mass- and energy-balance simulation model of an industrial-scale atmospheric alkaline water electrolyzer," *Energy*, vol. 322, Art. no. 135602, 2025, doi: 10.1016/j.energy.2025.135602. https://doi.org/10.1016/j.energy.2025.135602
 - L. Cammann, A. Perera, V. Alstad, and J. Jäschke, "An Advanced Regulatory Control Structure for the Flexible Operation of Alkaline Water Electrolyzers in the Day-Ahead Electricity Market," *Industrial & Engineering Chemistry Research*, vol. 65, pp. 7635–7649, 2026, doi: 10.1021/acs.iecr.5c04232. https://doi.org/10.1021/acs.iecr.5c04232

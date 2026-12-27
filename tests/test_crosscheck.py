@@ -9,3 +9,8 @@ def test_mass_balance():
     r = plant(np.linspace(300, 2800, 20)); assert np.allclose(r['m_h2o'], r['m_h2'] + r['m_o2'], rtol=1e-9)
 def test_energy_balance():
     r = plant(2350.0); assert np.isclose(r['p_dc'], r['p_h2'] + r['q_loss'] + r['q_cool'])
+def test_best_load_with_heater():
+    # with an electric heater the lowest demand lies where the stack just keeps itself warm; the MATLAB balance has no better point
+    x = np.linspace(.1, 1, 901); r = plant(x*P['i_nom']); total = r['sec'] + np.maximum(-r['q_cool'], 0)/1e3/r['m_h2']
+    assert abs(x[total.argmin()] - self_heating_load(80)) < 2e-3
+    m = pd.read_csv(H/'results/matlab_balance.csv'); assert (m.sec + np.maximum(-m.Qcool, 0)/1e3/m.mH2).min() >= total.min() - 1e-6

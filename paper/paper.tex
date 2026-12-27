@@ -6,7 +6,7 @@
 \title{Mass and energy balance of a small alkaline electrolysis plant}
 \author{\IEEEauthorblockN{Rajat Kumar}\IEEEauthorblockA{M.Sc. student in Power Engineering\\Brandenburg University of Technology Cottbus-Senftenberg, Germany\\\url{https://github.com/errajat060/alkaline-electrolysis-plant-balance}\\27 December 2026}}
 \begin{document}\maketitle
-\begin{abstract}A steady mass and energy balance is set up for an alkaline electrolysis plant of about 5 Nm\textsuperscript{3}/h, using a published voltage curve. At full load the plant needs 58.9 kWh of electricity per kilogram of hydrogen; the minimum is 51.2 kWh/kg at 29 \% load. Below 53 \% load the stack cannot hold 80 \textdegree C from its own losses and needs a heater. At full load 4.4 kW, or 10.0 kWh per kilogram of hydrogen, leaves with the cooling water. The three programs Python, MATLAB and GAMS give the same results.\end{abstract}
+\begin{abstract}A steady mass and energy balance is set up for an alkaline electrolysis plant of about 5 Nm\textsuperscript{3}/h, using a published voltage curve. At full load the plant needs 58.9 kWh of electricity per kilogram of hydrogen; without heating, the minimum would be 51.2 kWh/kg at 29 \% load. Below 53 \% load, however, the stack cannot hold 80 \textdegree C from its own losses. With an electric heater included, the best point is 53.2 kWh/kg at 53 \% load. At full load 4.4 kW, or 10.0 kWh per kilogram of hydrogen, leaves with the cooling water. The three programs Python, MATLAB and GAMS give the same results.\end{abstract}
 \begin{IEEEkeywords}alkaline water electrolysis, mass balance, energy balance, waste heat, hydrogen\end{IEEEkeywords}
 \begingroup\renewcommand\thefootnote{}\footnotetext{Independent working paper, not peer reviewed. The question comes from the public list of thesis topics at BTU Cottbus-Senftenberg. The paper is not a publication of the university, and the chairs named here have not reviewed it.}\endgroup
 
@@ -49,7 +49,9 @@ Efficiency (HHV) & 74.5 \% & 66.8 \% \\
 \bottomrule\end{tabular}\end{adjustbox}\end{table}
 
 Table~II compares half and full load. The specific energy has a minimum of 51.2 kWh/kg at 29 \% load (Fig.~1). At lower load the stray currents, seen as a falling Faraday efficiency, cost more than the lower voltage saves. This figure does not include the heater, which matters below 53 \% load: there the losses are smaller than the heat that leaks to the surroundings (Fig.~2). In Fig.~2 this is the region where the stacked energy flows lie above the grid power. At 60 \textdegree C the limit falls to 33 \%. With half the heat leak it falls to 33 \% at 80 \textdegree C, so insulation widens the load range of a small plant directly.
-\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figures/fig1_energy.png}\caption{Electricity per kilogram of hydrogen at 80 \textdegree C, without heater.}\end{figure}
+
+If an electric heater supplies the missing heat, the picture changes: the lowest total demand is 53.2 kWh/kg at 53 \% load, exactly where the stack begins to keep itself warm (dashed line in Fig.~1). At 29 \% load the heater alone would need more than 10 kWh/kg.
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figures/fig1_energy.png}\caption{Electricity per kilogram of hydrogen at 80 \textdegree C, without and with an electric heater.}\end{figure}
 \begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figures/fig2_energy_flows.png}\caption{Where the electricity goes. Left of the crossing point a heater has to close the gap.}\end{figure}
 
 A cold start from 25 \textdegree C to 80 \textdegree C takes 38 minutes at full current and 2.3 hours at 60 \% (Fig.~3).
@@ -64,7 +66,7 @@ The mass balance (water in = hydrogen + oxygen) closes to rounding. Python and M
 \section{Limitations}
 The voltage curve and the Faraday curve come from two different sources and were not measured on the same stack. No measured plant data were available, so the plant results are not validated. The vapour pressure of pure water is used instead of that of 31 \% KOH, gas crossover is not modelled, and the cost per electrode area is an assumption. The absolute costs should therefore be read as an example.
 \section{Conclusion}
-The balance answers the question for a 5 Nm\textsuperscript{3}/h plant. Electricity demand is lowest near 29 \% load, but the stack only keeps itself warm above 53 \%. The two numbers together define the useful load range of a small plant, and better insulation is the simplest way to widen it.
+The balance answers the question for a 5 Nm\textsuperscript{3}/h plant. Electricity demand is lowest near 29 \% load, but the stack only keeps itself warm above 53 \%. With an electric heater included, this limit is also the point of lowest total demand, 53.2 kWh/kg. The two numbers together define the useful load range of a small plant, and better insulation is the simplest way to widen it.
 \section*{Code and Data}
 All code, input data and results are in the repository named above under the MIT licence. Software: Python 3 with NumPy, SciPy (HiGHS solver), pandas and Matplotlib; MATLAB R2026b; GAMS 55 with a demo licence. 
 \begin{thebibliography}{99}
@@ -79,8 +81,8 @@ All code, input data and results are in the repository named above under the MIT
 \bibitem{danila25} K. Danila, P. Kunz, and L. Röntzsch, ``Dynamic Operation of Low-Temperature Electrolyzer Systems in Modular Large-Scale Chemical Plants,'' \textit{Chemie Ingenieur Technik}, vol. 97, pp. 525--535, 2025, doi: \href{https://doi.org/10.1002/cite.202400140}{\nolinkurl{10.1002/cite.202400140}}.
 \bibitem{reimann26} A. Reimann, P. Kohlenbach, L. Röntzsch, and C. Schneider, ``Neural network-based model predictive control for waste heat recovery from PEM electrolysis with heat pumps,'' \textit{Energy Conversion and Management}, vol. 356, Art. no. 121305, 2026, doi: \href{https://doi.org/10.1016/j.enconman.2026.121305}{\nolinkurl{10.1016/j.enconman.2026.121305}}.
 \bibitem{leroy} R. L. LeRoy, C. T. Bowen, and D. J. LeRoy, ``The Thermodynamics of Aqueous Water Electrolysis,'' \textit{Journal of The Electrochemical Society}, vol. 127, pp. 1954--1962, 1980, doi: \href{https://doi.org/10.1149/1.2130044}{\nolinkurl{10.1149/1.2130044}}.
-\bibitem{qi} Qi, R., Li, J., Lin, J., Song, Y., Wang, J., Cui, Q., Qiu, Y., Tang, M., Wang, J. (2022). Design of the PID temperature controller for an alkaline electrolysis system with time delays. arXiv:2210.00801. [Online]. Available: \url{https://arxiv.org/abs/2210.00801}
-\bibitem{cantisani} Cantisani, N., Ritschel, T. K. S., Thilker, C. A., Madsen, H., Jørgensen, J. B. (2022). Modeling, scientific computing and optimal control for renewable energy systems with storage. arXiv:2212.08842. [Online]. Available: \url{https://arxiv.org/abs/2212.08842}
+\bibitem{qi} R. Qi, J. Li, J. Lin, Y. Song, J. Wang, Q. Cui, Y. Qiu, M. Tang, and J. Wang, ``Design of the PID temperature controller for an alkaline electrolysis system with time delays,'' 2022, arXiv:2210.00801. [Online]. Available: \url{https://arxiv.org/abs/2210.00801}
+\bibitem{cantisani} N. Cantisani, T. K. S. Ritschel, C. A. Thilker, H. Madsen, and J. B. Jørgensen, ``Modeling, scientific computing and optimal control for renewable energy systems with storage,'' 2022, arXiv:2212.08842. [Online]. Available: \url{https://arxiv.org/abs/2212.08842}
 \end{thebibliography}
 \clearpage\onecolumn\appendices
 \section{MATLAB Code}
