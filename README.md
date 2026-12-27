@@ -2,7 +2,9 @@
 
 **Rajat Kumar**, M.Sc. student in Power Engineering, BTU Cottbus-Senftenberg
 
-[Read the paper (PDF)](paper/paper.pdf) · [Open the notebook](notebook.ipynb) · [Excel calculator](results/calculator.xlsx) · [Setup guide](SETUP.md)
+[![Tests](https://github.com/errajat060/alkaline-electrolysis-plant-balance/actions/workflows/tests.yml/badge.svg)](https://github.com/errajat060/alkaline-electrolysis-plant-balance/actions/workflows/tests.yml)
+
+[Read the paper (PDF)](paper/paper.pdf) · [Open the notebook](notebook.ipynb) · [Excel calculator](results/calculator.xlsx) · [Setup guide](SETUP.md) · [Lesson](LESSON.md)
 
 ![Animation of the main result](figures/animation.gif)
 
@@ -18,6 +20,8 @@ An electrolyzer splits water into hydrogen and oxygen with electricity. Not all 
 No. This plant needs the least electricity per kilogram at about 29 % load. But below 53 % load it cools down and needs a heater, so the best point on paper is not the best point in practice.
 
 </details>
+
+Want to understand the calculation? The [lesson](LESSON.md) builds it up step by step.
 
 ## Results
 
@@ -39,6 +43,7 @@ No. This plant needs the least electricity per kilogram at about 29 % load. But 
 | GAMS 55 | [gams/explore.gms](gams/explore.gms) | 20 combinations of power price and running hours |
 | Excel | [results/calculator.xlsx](results/calculator.xlsx) | change an input, see the result, no code needed |
 | Jupyter | [notebook.ipynb](notebook.ipynb) | short guided tour |
+| Lesson | [LESSON.md](LESSON.md) | the idea explained step by step, with code and an exercise |
 | LaTeX | [paper/paper.tex](paper/paper.tex) | paper |
 
 The [tests](tests) check that the programs agree.
