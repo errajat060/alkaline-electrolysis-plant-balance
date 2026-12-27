@@ -1,29 +1,28 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern,microtype,amsmath,booktabs,graphicx,textcomp,xcolor,listings,xurl}
-\usepackage[margin=2.4cm]{geometry}\usepackage[hidelinks]{hyperref}\usepackage[font=small,labelfont=bf]{caption}\usepackage{placeins,adjustbox}
-\hypersetup{pdftitle={Mass and energy balance of a small alkaline electrolysis plant},pdfauthor={Rajat Kumar}}
-\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{gray!50},commentstyle=\color{gray!80!black},upquote=true}
-\emergencystretch=2em
-\title{\textbf{Mass and energy balance of a small alkaline electrolysis plant}}
-\author{Rajat Kumar\\\small M.Sc. student in Power Engineering, BTU Cottbus-Senftenberg\\\small \url{https://github.com/errajat060/alkaline-electrolysis-plant-balance}}
-\date{27 December 2026}
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{newtxtext,newtxmath,microtype,amsmath,booktabs,graphicx,textcomp,xcolor,listings,xurl,adjustbox,cite,placeins}
+\usepackage[hidelinks]{hyperref}\hypersetup{pdftitle={Mass and energy balance of a small alkaline electrolysis plant},pdfauthor={Rajat Kumar}}\urlstyle{same}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{gray!50},commentstyle=\color{gray!80!black},upquote=true}
+\emergencystretch=1.5em
+\title{Mass and energy balance of a small alkaline electrolysis plant}
+\author{\IEEEauthorblockN{Rajat Kumar}\IEEEauthorblockA{M.Sc. student in Power Engineering\\Brandenburg University of Technology Cottbus-Senftenberg, Germany\\\url{https://github.com/errajat060/alkaline-electrolysis-plant-balance}\\27 December 2026}}
 \begin{document}\maketitle
-\begin{abstract}\noindent A steady mass and energy balance is set up for an alkaline electrolysis plant of about 5 Nm\textsuperscript{3}/h, using a published voltage curve. At full load the plant needs 58.9 kWh of electricity per kilogram of hydrogen; the minimum is 51.2 kWh/kg at 29 \% load. Below 53 \% load the stack cannot hold 80 \textdegree C from its own losses and needs a heater. At full load 4.4 kW, or 10.0 kWh per kilogram of hydrogen, leaves with the cooling water. The three programs Python, MATLAB and GAMS give the same results.\end{abstract}
-\noindent\small\textit{Independent working paper, not peer reviewed. The question comes from the public list of thesis topics at BTU Cottbus-Senftenberg. The paper is not a publication of the university, and the chairs named here have not reviewed it.}\normalsize
+\begin{abstract}A steady mass and energy balance is set up for an alkaline electrolysis plant of about 5 Nm\textsuperscript{3}/h, using a published voltage curve. At full load the plant needs 58.9 kWh of electricity per kilogram of hydrogen; the minimum is 51.2 kWh/kg at 29 \% load. Below 53 \% load the stack cannot hold 80 \textdegree C from its own losses and needs a heater. At full load 4.4 kW, or 10.0 kWh per kilogram of hydrogen, leaves with the cooling water. The three programs Python, MATLAB and GAMS give the same results.\end{abstract}
+\begin{IEEEkeywords}alkaline water electrolysis, mass balance, energy balance, waste heat, hydrogen\end{IEEEkeywords}
+\begingroup\renewcommand\thefootnote{}\footnotetext{Independent working paper, not peer reviewed. The question comes from the public list of thesis topics at BTU Cottbus-Senftenberg. The paper is not a publication of the university, and the chairs named here have not reviewed it.}\endgroup
 
-\section{Question}
+\section{Introduction}
 The Chair of Thermal Energy Technology at BTU Cottbus-Senftenberg offers the thesis topic \emph{Modellierung der Stoff- und Energiebilanzen einer alkalischen Elektrolyse-Anlage} \cite{btutet}. This paper works on that question for a small plant: how much electricity, water and cooling does each kilogram of hydrogen need, and at which load does the plant stop heating itself?
-\section{Earlier work}
+\section{Related Work}
 Ulleberg \cite{ulleberg} introduced the empirical voltage model that is still widely used. S\'anchez et al. \cite{sanchez} built a complete plant in Aspen Plus. P\"oyh\"onen et al. \cite{poyhonen} validated a dynamic balance with a 1 MW industrial electrolyzer and found that efficiency improves as load falls in that atmospheric system. Cammann et al. \cite{cammann} design the plant control for flexible operation, where temperature and gas purity set the limits.
 
 At BTU, Sakkas et al. \cite{sakkas} measured pressurized cells up to 130 \textdegree C and reached 1.67 A/cm\textsuperscript{2}, and Gillung et al. \cite{gillung} tested industrial electrodes and separators from 80 to 130 \textdegree C, where temperature gave the largest improvement. Danila et al. \cite{danila25,danila26} model low-temperature electrolysis for dynamic plant simulation. Reimann et al. \cite{reimann26} control the recovery of PEM waste heat with heat pumps. The present model is much simpler than these studies. It uses none of their data.
-\section{Model}
+\section{Method}
 The cell voltage at current density $i$ (A/m\textsuperscript{2}) and temperature $T$ (\textdegree C) is
-\begin{equation} U = U_\mathrm{rev}(T,p) + (r_1 + r_2 T)\,i + s\,\log_{10}\!\left[\left(t_1 + \tfrac{t_2}{T} + \tfrac{t_3}{T^2}\right) i + 1\right] \end{equation}
+\begin{equation} \begin{split} U ={}& U_\mathrm{rev}(T,p) + (r_1 + r_2 T)\,i \\ &+ s\,\log_{10}\!\left[\left(t_1 + \tfrac{t_2}{T} + \tfrac{t_3}{T^2}\right) i + 1\right] \end{split} \end{equation}
 with $U_\mathrm{rev}$ from the correlation of LeRoy et al. \cite{leroy} plus the Nernst term for pressure. The Faraday efficiency is $\eta_F = f_2\, i^2/(f_1 + i^2)$ with $i$ in mA/cm\textsuperscript{2}. Hydrogen production follows Faraday's law, $\dot n = \eta_F N A i/(2F)$. The energy balance of the stack is
-\begin{equation} P_\mathrm{DC} = 2F U_\mathrm{tn} \dot n + \dot Q_\mathrm{loss} + \dot Q_\mathrm{cool}, \qquad U_\mathrm{tn} = 1.481~\mathrm{V}. \end{equation}
+\begin{equation} P_\mathrm{DC} = 2F U_\mathrm{tn} \dot n + \dot Q_\mathrm{loss} + \dot Q_\mathrm{cool} \end{equation} with the thermoneutral voltage $U_\mathrm{tn} = 1.481$ V.
 A negative $\dot Q_\mathrm{cool}$ means that a heater is needed. Heat is lost by convection and radiation at the stack and through the separator wall. Water vapour in the gas is condensed and returned, so the feed water equals the water that is split. For warm-up, stack and separator are one heat capacity.
-\begin{center}\small\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lll}\toprule
+\begin{table}[t]\centering\caption{Inputs of the plant model}\footnotesize\begin{adjustbox}{max width=\columnwidth}\begin{tabular}{lll}\toprule
 Quantity & Value & Origin \\ \midrule
 Cells, area & 26, 0.196 m\textsuperscript{2} & \cite{qi}, table C.4 \\
 $r_1$, $r_2$ & $1.71\cdot10^{-4}$, $-1.96\cdot10^{-7}$ & \cite{qi}, table C.5 \\
@@ -35,10 +34,10 @@ Pressure, nominal current & 16 bar, 2350 A/m\textsuperscript{2} & assumed \\
 Rectifier, auxiliaries & 95 \%, 3 \% of DC power & assumed \\
 Convection & 8 W/(m\textsuperscript{2} K) & assumed \\
 Plant cost per electrode area & 9000 EUR/m\textsuperscript{2} & assumed \\
-\bottomrule\end{tabular}\end{adjustbox}\end{center}
+\bottomrule\end{tabular}\end{adjustbox}\end{table}
 
-\section{Results}
-\begin{center}\small\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lrr}\toprule
+\section{Results and Discussion}
+\begin{table}[t]\centering\caption{Balance per kilogram of hydrogen at 80 \textdegree C}\footnotesize\begin{adjustbox}{max width=\columnwidth}\begin{tabular}{lrr}\toprule
 Per kilogram of hydrogen & Half load & Full load \\ \midrule
 Cell voltage, V & 1.767 & 1.997 \\
 Faraday efficiency & 96.3 \% & 97.6 \% \\
@@ -47,42 +46,43 @@ Water split, kg & 8.94 & 8.94 \\
 Oxygen, kg & 7.94 & 7.94 \\
 Heat to cooling water, kWh & -0.9 & 10.0 \\
 Efficiency (HHV) & 74.5 \% & 66.8 \% \\
-\bottomrule\end{tabular}\end{adjustbox}\end{center}
+\bottomrule\end{tabular}\end{adjustbox}\end{table}
 
-The specific energy has a minimum of 51.2 kWh/kg at 29 \% load (Figure 1). At lower load the stray currents, seen as a falling Faraday efficiency, cost more than the lower voltage saves. This figure does not include the heater, which matters below 53 \% load: there the losses are smaller than the heat that leaks to the surroundings (Figure 2). In Figure 2 this is the region where the stacked energy flows lie above the grid power. At 60 \textdegree C the limit falls to 33 \%. With half the heat leak it falls to 33 \% at 80 \textdegree C, so insulation widens the load range of a small plant directly.
-\begin{figure}[htbp]\centering\includegraphics[width=0.8\textwidth]{../figures/fig1_energy.png}\caption{Electricity per kilogram of hydrogen at 80 \textdegree C, without heater.}\end{figure}
-\begin{figure}[htbp]\centering\includegraphics[width=0.8\textwidth]{../figures/fig2_energy_flows.png}\caption{Where the electricity goes. Left of the crossing point a heater has to close the gap.}\end{figure}
+Table~II compares half and full load. The specific energy has a minimum of 51.2 kWh/kg at 29 \% load (Fig.~1). At lower load the stray currents, seen as a falling Faraday efficiency, cost more than the lower voltage saves. This figure does not include the heater, which matters below 53 \% load: there the losses are smaller than the heat that leaks to the surroundings (Fig.~2). In Fig.~2 this is the region where the stacked energy flows lie above the grid power. At 60 \textdegree C the limit falls to 33 \%. With half the heat leak it falls to 33 \% at 80 \textdegree C, so insulation widens the load range of a small plant directly.
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figures/fig1_energy.png}\caption{Electricity per kilogram of hydrogen at 80 \textdegree C, without heater.}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figures/fig2_energy_flows.png}\caption{Where the electricity goes. Left of the crossing point a heater has to close the gap.}\end{figure}
 
-A cold start from 25 \textdegree C to 80 \textdegree C takes 38 minutes at full current and 2.3 hours at 60 \% (Figure 3).
+A cold start from 25 \textdegree C to 80 \textdegree C takes 38 minutes at full current and 2.3 hours at 60 \% (Fig.~3).
 
 GAMS and Python were also used to find the current density with the lowest hydrogen cost at 5000 full-load hours. At the mean German day-ahead price of 2025, 89.3 EUR/MWh, it is 3698 A/m\textsuperscript{2} with 7.55 EUR/kg. With electricity at 40 EUR/MWh it rises to 5600 A/m\textsuperscript{2}: cheap power favours a small stack that is driven hard.
-\begin{figure}[htbp]\centering\includegraphics[width=0.7\textwidth]{../figures/fig3_warm_up.png}\caption{Warm-up from 25 \textdegree C.}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figures/fig3_warm_up.png}\caption{Warm-up from 25 \textdegree C.}\end{figure}
 
-\FloatBarrier
-\section{Checks}
+\section{Verification}
 The mass balance (water in = hydrogen + oxygen) closes to rounding. Python and MATLAB agree for all twelve load points within a relative difference of $10^{-6}$. The GAMS optimum and the Python grid search differ by less than 2 A/m\textsuperscript{2} and $10^{-5}$ EUR/kg. The tests in the repository repeat these comparisons.
-\section{Limits}
+\section{Limitations}
 The voltage curve and the Faraday curve come from two different sources and were not measured on the same stack. No measured plant data were available, so the plant results are not validated. The vapour pressure of pure water is used instead of that of 31 \% KOH, gas crossover is not modelled, and the cost per electrode area is an assumption. The absolute costs should therefore be read as an example.
-\section{Code and data}
+\section{Conclusion}
+The balance answers the question for a 5 Nm\textsuperscript{3}/h plant. Electricity demand is lowest near 29 \% load, but the stack only keeps itself warm above 53 \%. The two numbers together define the useful load range of a small plant, and better insulation is the simplest way to widen it.
+\section*{Code and Data}
 All code, input data and results are in the repository named above under the MIT licence. Software: Python 3 with NumPy, SciPy (HiGHS solver), pandas and Matplotlib; MATLAB R2026b; GAMS 55 with a demo licence. 
-\begin{thebibliography}{99}\small\raggedright
-\bibitem{btutet} BTU Cottbus-Senftenberg, Chair of Thermal Energy Technology (2026). Topics for theses (in German), page dated 26.03.2026. \url{https://www.b-tu.de/fg-thermische-energietechnik/lehre/abschlussarbeiten}
-\bibitem{ulleberg} Ulleberg, O. (2003). Modeling of advanced alkaline electrolyzers: a system simulation approach. International Journal of Hydrogen Energy 28, 21-33. \url{https://doi.org/10.1016/s0360-3199(02)00033-2}
-\bibitem{leroy} LeRoy, R. L., Bowen, C. T., LeRoy, D. J. (1980). The Thermodynamics of Aqueous Water Electrolysis. Journal of The Electrochemical Society 127, 1954-1962. \url{https://doi.org/10.1149/1.2130044}
-\bibitem{qi} Qi, R., Li, J., Lin, J., Song, Y., Wang, J., Cui, Q., Qiu, Y., Tang, M., Wang, J. (2022). Design of the PID temperature controller for an alkaline electrolysis system with time delays. arXiv:2210.00801. \url{https://arxiv.org/abs/2210.00801}
-\bibitem{cantisani} Cantisani, N., Ritschel, T. K. S., Thilker, C. A., Madsen, H., Jørgensen, J. B. (2022). Modeling, scientific computing and optimal control for renewable energy systems with storage. arXiv:2212.08842. \url{https://arxiv.org/abs/2212.08842}
-\bibitem{sanchez} Sánchez, M., Amores, E., Abad, D., Rodríguez, L., Clemente-Jul, C. (2020). Aspen Plus model of an alkaline electrolysis system for hydrogen production. International Journal of Hydrogen Energy 45, 3916-3929. \url{https://doi.org/10.1016/j.ijhydene.2019.12.027}
-\bibitem{poyhonen} Pöyhönen, S., Ibáñez-Rioja, A., Sakas, G., Kosonen, A., Ruuskanen, V., Kauranen, P., Ahola, J., Kiilavuo, J., Krimer, A. (2025). Dynamic mass- and energy-balance simulation model of an industrial-scale atmospheric alkaline water electrolyzer. Energy 322, 135602. \url{https://doi.org/10.1016/j.energy.2025.135602}
-\bibitem{sakkas} Sakkas, N. P., Gillung, F., Thummar, K., Abang, R., Röntzsch, L. (2025). Advanced pressurized alkaline water electrolysis at high temperatures up to 130 \textdegree{}C. International Journal of Hydrogen Energy 149, 150075. \url{https://doi.org/10.1016/j.ijhydene.2025.150075}
-\bibitem{gillung} Gillung, F., Dhanani, H. S., Thummar, K., Bonfanti, B., Ramunni, A., Thür, R., Röntzsch, L. (2026). Experimental evaluation of state-of-the-art electrode and separator materials under advanced alkaline water electrolysis operation conditions. International Journal of Hydrogen Energy 267, 156997. \url{https://doi.org/10.1016/j.ijhydene.2026.156997}
-\bibitem{danila26} Danila, K., Kunz, P., Röntzsch, L. (2026). Low-temperature electrolysis model optimized for improved performance in dynamic simulations. International Journal of Hydrogen Energy 223, 154294. \url{https://doi.org/10.1016/j.ijhydene.2026.154294}
-\bibitem{danila25} Danila, K., Kunz, P., Röntzsch, L. (2025). Dynamic Operation of Low-Temperature Electrolyzer Systems in Modular Large-Scale Chemical Plants. Chemie Ingenieur Technik 97, 525-535. \url{https://doi.org/10.1002/cite.202400140}
-\bibitem{reimann26} Reimann, A., Kohlenbach, P., Röntzsch, L., Schneider, C. (2026). Neural network-based model predictive control for waste heat recovery from PEM electrolysis with heat pumps. Energy Conversion and Management 356, 121305. \url{https://doi.org/10.1016/j.enconman.2026.121305}
-\bibitem{cammann} Cammann, L., Perera, A., Alstad, V., Jäschke, J. (2026). An Advanced Regulatory Control Structure for the Flexible Operation of Alkaline Water Electrolyzers in the Day-Ahead Electricity Market. Industrial \& Engineering Chemistry Research 65, 7635-7649. \url{https://doi.org/10.1021/acs.iecr.5c04232}
+\begin{thebibliography}{99}
+\bibitem{btutet} BTU Cottbus-Senftenberg, Chair of Thermal Energy Technology (2026). Topics for theses (in German), page dated 26.03.2026. [Online]. Available: \url{https://www.b-tu.de/fg-thermische-energietechnik/lehre/abschlussarbeiten}
+\bibitem{ulleberg} O. Ulleberg, ``Modeling of advanced alkaline electrolyzers: a system simulation approach,'' \textit{International Journal of Hydrogen Energy}, vol. 28, pp. 21--33, 2003, doi: \href{https://doi.org/10.1016/s0360-3199(02)00033-2}{\nolinkurl{10.1016/s0360-3199(02)00033-2}}.
+\bibitem{sanchez} M. Sánchez, E. Amores, D. Abad, L. Rodríguez, and C. Clemente-Jul, ``Aspen Plus model of an alkaline electrolysis system for hydrogen production,'' \textit{International Journal of Hydrogen Energy}, vol. 45, pp. 3916--3929, 2020, doi: \href{https://doi.org/10.1016/j.ijhydene.2019.12.027}{\nolinkurl{10.1016/j.ijhydene.2019.12.027}}.
+\bibitem{poyhonen} S. Pöyhönen, A. Ibáñez-Rioja, G. Sakas, A. Kosonen, V. Ruuskanen, P. Kauranen, J. Ahola, J. Kiilavuo, and A. Krimer, ``Dynamic mass- and energy-balance simulation model of an industrial-scale atmospheric alkaline water electrolyzer,'' \textit{Energy}, vol. 322, Art. no. 135602, 2025, doi: \href{https://doi.org/10.1016/j.energy.2025.135602}{\nolinkurl{10.1016/j.energy.2025.135602}}.
+\bibitem{cammann} L. Cammann, A. Perera, V. Alstad, and J. Jäschke, ``An Advanced Regulatory Control Structure for the Flexible Operation of Alkaline Water Electrolyzers in the Day-Ahead Electricity Market,'' \textit{Industrial \& Engineering Chemistry Research}, vol. 65, pp. 7635--7649, 2026, doi: \href{https://doi.org/10.1021/acs.iecr.5c04232}{\nolinkurl{10.1021/acs.iecr.5c04232}}.
+\bibitem{sakkas} N. P. Sakkas, F. Gillung, K. Thummar, R. Abang, and L. Röntzsch, ``Advanced pressurized alkaline water electrolysis at high temperatures up to 130 \textdegree{}C,'' \textit{International Journal of Hydrogen Energy}, vol. 149, Art. no. 150075, 2025, doi: \href{https://doi.org/10.1016/j.ijhydene.2025.150075}{\nolinkurl{10.1016/j.ijhydene.2025.150075}}.
+\bibitem{gillung} F. Gillung, H. S. Dhanani, K. Thummar, B. Bonfanti, A. Ramunni, R. Thür, and L. Röntzsch, ``Experimental evaluation of state-of-the-art electrode and separator materials under advanced alkaline water electrolysis operation conditions,'' \textit{International Journal of Hydrogen Energy}, vol. 267, Art. no. 156997, 2026, doi: \href{https://doi.org/10.1016/j.ijhydene.2026.156997}{\nolinkurl{10.1016/j.ijhydene.2026.156997}}.
+\bibitem{danila26} K. Danila, P. Kunz, and L. Röntzsch, ``Low-temperature electrolysis model optimized for improved performance in dynamic simulations,'' \textit{International Journal of Hydrogen Energy}, vol. 223, Art. no. 154294, 2026, doi: \href{https://doi.org/10.1016/j.ijhydene.2026.154294}{\nolinkurl{10.1016/j.ijhydene.2026.154294}}.
+\bibitem{danila25} K. Danila, P. Kunz, and L. Röntzsch, ``Dynamic Operation of Low-Temperature Electrolyzer Systems in Modular Large-Scale Chemical Plants,'' \textit{Chemie Ingenieur Technik}, vol. 97, pp. 525--535, 2025, doi: \href{https://doi.org/10.1002/cite.202400140}{\nolinkurl{10.1002/cite.202400140}}.
+\bibitem{reimann26} A. Reimann, P. Kohlenbach, L. Röntzsch, and C. Schneider, ``Neural network-based model predictive control for waste heat recovery from PEM electrolysis with heat pumps,'' \textit{Energy Conversion and Management}, vol. 356, Art. no. 121305, 2026, doi: \href{https://doi.org/10.1016/j.enconman.2026.121305}{\nolinkurl{10.1016/j.enconman.2026.121305}}.
+\bibitem{leroy} R. L. LeRoy, C. T. Bowen, and D. J. LeRoy, ``The Thermodynamics of Aqueous Water Electrolysis,'' \textit{Journal of The Electrochemical Society}, vol. 127, pp. 1954--1962, 1980, doi: \href{https://doi.org/10.1149/1.2130044}{\nolinkurl{10.1149/1.2130044}}.
+\bibitem{qi} Qi, R., Li, J., Lin, J., Song, Y., Wang, J., Cui, Q., Qiu, Y., Tang, M., Wang, J. (2022). Design of the PID temperature controller for an alkaline electrolysis system with time delays. arXiv:2210.00801. [Online]. Available: \url{https://arxiv.org/abs/2210.00801}
+\bibitem{cantisani} Cantisani, N., Ritschel, T. K. S., Thilker, C. A., Madsen, H., Jørgensen, J. B. (2022). Modeling, scientific computing and optimal control for renewable energy systems with storage. arXiv:2212.08842. [Online]. Available: \url{https://arxiv.org/abs/2212.08842}
 \end{thebibliography}
-\clearpage\appendix
-\section{MATLAB code}
+\clearpage\onecolumn\appendices
+\section{MATLAB Code}
 \lstinputlisting[language=Matlab]{../matlab/model.m}
-\section{GAMS code}
+\section{GAMS Code}
 \lstinputlisting{../gams/model.gms}
 \end{document}

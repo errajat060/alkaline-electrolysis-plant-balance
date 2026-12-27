@@ -18,7 +18,7 @@ l = np.linspace(.08, 1.2, 300); r = plant(l*P['i_nom'])
 fig, ax = plt.subplots(); ax.plot(l*100, r['sec'], color=BLUE); ax.set(xlabel='Load, % of nominal current', ylabel='Electricity, kWh per kg H$_2$', ylim=(48, 70)); fig.tight_layout(); fig.savefig(H/'figures/fig1_energy.png')
 fig, ax = plt.subplots(); full = r['p_ac']
 ax.stackplot(l*100, r['p_h2']/1e3, r['q_loss']/1e3, np.maximum(r['q_cool'], 0)/1e3, (r['p_ac'] - r['p_dc'])/1e3, colors=[BLUE, GREY, ORANGE, '#c9c9c9'], labels=['Hydrogen (HHV)', 'Heat to ambient', 'Heat to cooling water', 'Rectifier and auxiliaries'])
-ax.plot(l*100, r['p_ac']/1e3, 'k--', lw=1.3, label='Electricity from grid'); ax.set(xlabel='Load, % of nominal current', ylabel='Power, kW'); ax.legend(fontsize=8, loc='upper left'); fig.tight_layout(); fig.savefig(H/'figures/fig2_energy_flows.png')
+ax.plot(l*100, r['p_ac']/1e3, 'k--', lw=1.3, label='Electricity from grid'); ax.set(xlabel='Load, % of nominal current', ylabel='Power, kW'); ax.legend(fontsize=6.5, loc='upper left'); fig.tight_layout(); fig.savefig(H/'figures/fig2_energy_flows.png')
 fig, ax = plt.subplots()
 for s, c in ((1.0, BLUE), (.8, ORANGE), (.6, GREEN)): w = warm_up(s); ax.plot(w[:, 0], w[:, 1], color=c, label=f'{s:.0%} load')
 ax.set(xlabel='Time after cold start, h', ylabel='Stack temperature, °C'); ax.legend(); fig.tight_layout(); fig.savefig(H/'figures/fig3_warm_up.png')

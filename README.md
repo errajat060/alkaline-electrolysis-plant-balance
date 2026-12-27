@@ -37,26 +37,26 @@ In MATLAB run `matlab/model.m`. In GAMS open the folder `gams` and run `model.gm
 
 ## Work from BTU Cottbus-Senftenberg that this study builds on or relates to
 
-- Sakkas, N. P., Gillung, F., Thummar, K., Abang, R., Röntzsch, L. (2025). Advanced pressurized alkaline water electrolysis at high temperatures up to 130 °C. International Journal of Hydrogen Energy 149, 150075. https://doi.org/10.1016/j.ijhydene.2025.150075
-- Gillung, F., Dhanani, H. S., Thummar, K., Bonfanti, B., Ramunni, A., Thür, R., Röntzsch, L. (2026). Experimental evaluation of state-of-the-art electrode and separator materials under advanced alkaline water electrolysis operation conditions. International Journal of Hydrogen Energy 267, 156997. https://doi.org/10.1016/j.ijhydene.2026.156997
-- Danila, K., Kunz, P., Röntzsch, L. (2026). Low-temperature electrolysis model optimized for improved performance in dynamic simulations. International Journal of Hydrogen Energy 223, 154294. https://doi.org/10.1016/j.ijhydene.2026.154294
-- Danila, K., Kunz, P., Röntzsch, L. (2025). Dynamic Operation of Low‐Temperature Electrolyzer Systems in Modular Large‐Scale Chemical Plants. Chemie Ingenieur Technik 97, 525-535. https://doi.org/10.1002/cite.202400140
-- Reimann, A., Kohlenbach, P., Röntzsch, L., Schneider, C. (2026). Neural network-based model predictive control for waste heat recovery from PEM electrolysis with heat pumps. Energy Conversion and Management 356, 121305. https://doi.org/10.1016/j.enconman.2026.121305
+- N. P. Sakkas, F. Gillung, K. Thummar, R. Abang, and L. Röntzsch, "Advanced pressurized alkaline water electrolysis at high temperatures up to 130 °C," *International Journal of Hydrogen Energy*, vol. 149, Art. no. 150075, 2025, doi: 10.1016/j.ijhydene.2025.150075. https://doi.org/10.1016/j.ijhydene.2025.150075
+- F. Gillung, H. S. Dhanani, K. Thummar, B. Bonfanti, A. Ramunni, R. Thür, and L. Röntzsch, "Experimental evaluation of state-of-the-art electrode and separator materials under advanced alkaline water electrolysis operation conditions," *International Journal of Hydrogen Energy*, vol. 267, Art. no. 156997, 2026, doi: 10.1016/j.ijhydene.2026.156997. https://doi.org/10.1016/j.ijhydene.2026.156997
+- K. Danila, P. Kunz, and L. Röntzsch, "Low-temperature electrolysis model optimized for improved performance in dynamic simulations," *International Journal of Hydrogen Energy*, vol. 223, Art. no. 154294, 2026, doi: 10.1016/j.ijhydene.2026.154294. https://doi.org/10.1016/j.ijhydene.2026.154294
+- K. Danila, P. Kunz, and L. Röntzsch, "Dynamic Operation of Low‐Temperature Electrolyzer Systems in Modular Large‐Scale Chemical Plants," *Chemie Ingenieur Technik*, vol. 97, pp. 525–535, 2025, doi: 10.1002/cite.202400140. https://doi.org/10.1002/cite.202400140
+- A. Reimann, P. Kohlenbach, L. Röntzsch, and C. Schneider, "Neural network-based model predictive control for waste heat recovery from PEM electrolysis with heat pumps," *Energy Conversion and Management*, vol. 356, Art. no. 121305, 2026, doi: 10.1016/j.enconman.2026.121305. https://doi.org/10.1016/j.enconman.2026.121305
 
 ## Other sources
 
 - BTU Cottbus-Senftenberg, Chair of Thermal Energy Technology (2026). Topics for theses (in German), page dated 26.03.2026. https://www.b-tu.de/fg-thermische-energietechnik/lehre/abschlussarbeiten
-- Ulleberg, O. (2003). Modeling of advanced alkaline electrolyzers: a system simulation approach. International Journal of Hydrogen Energy 28, 21-33. https://doi.org/10.1016/s0360-3199(02)00033-2
-- LeRoy, R. L., Bowen, C. T., LeRoy, D. J. (1980). The Thermodynamics of Aqueous Water Electrolysis. Journal of The Electrochemical Society 127, 1954-1962. https://doi.org/10.1149/1.2130044
+- O. Ulleberg, "Modeling of advanced alkaline electrolyzers: a system simulation approach," *International Journal of Hydrogen Energy*, vol. 28, pp. 21–33, 2003, doi: 10.1016/s0360-3199(02)00033-2. https://doi.org/10.1016/s0360-3199(02)00033-2
+- R. L. LeRoy, C. T. Bowen, and D. J. LeRoy, "The Thermodynamics of Aqueous Water Electrolysis," *Journal of The Electrochemical Society*, vol. 127, pp. 1954–1962, 1980, doi: 10.1149/1.2130044. https://doi.org/10.1149/1.2130044
 - Qi, R., Li, J., Lin, J., Song, Y., Wang, J., Cui, Q., Qiu, Y., Tang, M., Wang, J. (2022). Design of the PID temperature controller for an alkaline electrolysis system with time delays. arXiv:2210.00801. https://arxiv.org/abs/2210.00801
 - Cantisani, N., Ritschel, T. K. S., Thilker, C. A., Madsen, H., Jørgensen, J. B. (2022). Modeling, scientific computing and optimal control for renewable energy systems with storage. arXiv:2212.08842. https://arxiv.org/abs/2212.08842
-- Sánchez, M., Amores, E., Abad, D., Rodríguez, L., Clemente-Jul, C. (2020). Aspen Plus model of an alkaline electrolysis system for hydrogen production. International Journal of Hydrogen Energy 45, 3916-3929. https://doi.org/10.1016/j.ijhydene.2019.12.027
-- Pöyhönen, S., Ibáñez-Rioja, A., Sakas, G., Kosonen, A., Ruuskanen, V., Kauranen, P., Ahola, J., Kiilavuo, J., Krimer, A. (2025). Dynamic mass- and energy-balance simulation model of an industrial-scale atmospheric alkaline water electrolyzer. Energy 322, 135602. https://doi.org/10.1016/j.energy.2025.135602
-- Cammann, L., Perera, A., Alstad, V., Jäschke, J. (2026). An Advanced Regulatory Control Structure for the Flexible Operation of Alkaline Water Electrolyzers in the Day-Ahead Electricity Market. Industrial & Engineering Chemistry Research 65, 7635-7649. https://doi.org/10.1021/acs.iecr.5c04232
+- M. Sánchez, E. Amores, D. Abad, L. Rodríguez, and C. Clemente-Jul, "Aspen Plus model of an alkaline electrolysis system for hydrogen production," *International Journal of Hydrogen Energy*, vol. 45, pp. 3916–3929, 2020, doi: 10.1016/j.ijhydene.2019.12.027. https://doi.org/10.1016/j.ijhydene.2019.12.027
+- S. Pöyhönen, A. Ibáñez-Rioja, G. Sakas, A. Kosonen, V. Ruuskanen, P. Kauranen, J. Ahola, J. Kiilavuo, and A. Krimer, "Dynamic mass- and energy-balance simulation model of an industrial-scale atmospheric alkaline water electrolyzer," *Energy*, vol. 322, Art. no. 135602, 2025, doi: 10.1016/j.energy.2025.135602. https://doi.org/10.1016/j.energy.2025.135602
+- L. Cammann, A. Perera, V. Alstad, and J. Jäschke, "An Advanced Regulatory Control Structure for the Flexible Operation of Alkaline Water Electrolyzers in the Day-Ahead Electricity Market," *Industrial & Engineering Chemistry Research*, vol. 65, pp. 7635–7649, 2026, doi: 10.1021/acs.iecr.5c04232. https://doi.org/10.1021/acs.iecr.5c04232
 
 ## Limits
 
-See the section *Limits* in the paper. Assumed inputs are marked as assumed in its tables.
+See the section *Limitations* in the paper. Assumed inputs are marked as assumed in its tables.
 
 ## Licence
 
