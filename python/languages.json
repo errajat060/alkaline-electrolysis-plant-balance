@@ -1,0 +1,302 @@
+{
+ "# % load": [
+  "# % Last",
+  "Carico # %"
+ ],
+ "# %, # % of the DC power": [
+  "# %, # % der Gleichstromleistung",
+  "# %, # % della potenza in corrente continua"
+ ],
+ "# EUR per m² of electrode": [
+  "# EUR pro m² Elektrode",
+  "# EUR per m² di elettrodo"
+ ],
+ "# and # kJ/K": [
+  "# und # kJ/K",
+  "# e # kJ/K"
+ ],
+ "# bar, # A/m²": [
+  "=",
+  "="
+ ],
+ "# cells, # m² each": [
+  "# Zellen mit je # m²",
+  "# celle da # m² ciascuna"
+ ],
+ "# kWh per kg of hydrogen": [
+  "# kWh pro kg Wasserstoff",
+  "# kWh per kg di idrogeno"
+ ],
+ "# kWh per kg of hydrogen, and a heater is needed": [
+  "# kWh pro kg Wasserstoff, und eine Heizung ist nötig",
+  "# kWh per kg di idrogeno, e serve un riscaldatore"
+ ],
+ ", M.Sc. student in Power Engineering, BTU Cottbus-Senftenberg. Reading time: about three minutes.": [
+  ", Masterstudium Power Engineering, BTU Cottbus-Senftenberg. Lesezeit: etwa drei Minuten.",
+  ", studi magistrali in Power Engineering, BTU Cottbus-Senftenberg. Tempo di lettura: circa tre minuti."
+ ],
+ "A cold start takes # hours at full load": [
+  "Ein Kaltstart dauert # Stunden bei voller Last",
+  "Una partenza a freddo dura # ore a pieno carico"
+ ],
+ "Above zero the plant has heat to give away. Below zero heat is missing, and a heater must hold the stack at # °C.": [
+  "Über null hat die Anlage Wärme übrig. Unter null fehlt Wärme, und eine Heizung muss den Stack bei # °C halten.",
+  "Sopra lo zero l'impianto ha calore da cedere. Sotto lo zero manca calore, e un riscaldatore deve tenere lo stack a # °C."
+ ],
+ "All projects and case studies": [
+  "Alle Projekte und Fallstudien",
+  "Tutti i progetti e casi di studio"
+ ],
+ "All references": [
+  "Alle Quellen",
+  "Tutte le fonti"
+ ],
+ "All results in #D": [
+  "Alle Ergebnisse in #D",
+  "Tutti i risultati in #D"
+ ],
+ "An electrolyzer splits water into hydrogen and oxygen with electricity. Not all of the electricity ends up in the hydrogen: some becomes heat. This study follows both through a small plant.": [
+  "Ein Elektrolyseur spaltet Wasser mit Strom in Wasserstoff und Sauerstoff. Nicht der ganze Strom landet im Wasserstoff: Ein Teil wird zu Wärme. Diese Studie verfolgt beides durch eine kleine Anlage.",
+  "Un elettrolizzatore divide l'acqua in idrogeno e ossigeno con l'elettricità. Non tutta l'elettricità finisce nell'idrogeno: una parte diventa calore. Questo studio segue entrambi in un piccolo impianto."
+ ],
+ "At full load the plant needs # kWh of electricity per kilogram of hydrogen. With less current the cells work better. With an electric heater included, the lowest value is # kWh/kg.": [
+  "Bei voller Last braucht die Anlage # kWh Strom pro Kilogramm Wasserstoff. Mit weniger Strom arbeiten die Zellen besser. Mit elektrischer Heizung liegt der niedrigste Wert bei # kWh/kg.",
+  "A pieno carico l'impianto consuma # kWh di elettricità per chilogrammo di idrogeno. Con meno corrente le celle lavorano meglio. Con un riscaldatore elettrico incluso, il valore più basso è # kWh/kg."
+ ],
+ "Balance point": [
+  "Gleichgewicht",
+  "Equilibrio"
+ ],
+ "Below # % load the plant cannot keep itself warm": [
+  "Unter # % Last hält sich die Anlage nicht selbst warm",
+  "Sotto il # % del carico l'impianto non resta caldo da solo"
+ ],
+ "By": [
+  "Von",
+  "Di"
+ ],
+ "Cantisani et al. (#)": [
+  "=",
+  "="
+ ],
+ "Cells and electrode area": [
+  "Zellen und Elektrodenfläche",
+  "Celle e area degli elettrodi"
+ ],
+ "Change load and stack temperature. The numbers come from the Python model.": [
+  "Ändern Sie Last und Stacktemperatur. Die Zahlen kommen aus dem Python-Modell.",
+  "Cambiate il carico e la temperatura dello stack. I numeri vengono dal modello Python."
+ ],
+ "Charts": [
+  "Kurven",
+  "Grafici"
+ ],
+ "Code": [
+  "Code",
+  "Codice"
+ ],
+ "Electrolysis plant": [
+  "Elektrolyseanlage",
+  "Impianto di elettrolisi"
+ ],
+ "Every combination of the two sliders in one picture. Drag to turn it. The orange point shows your choice.": [
+  "Alle Kombinationen der beiden Regler in einem Bild. Zum Drehen ziehen. Der orange Punkt zeigt Ihre Wahl.",
+  "Tutte le combinazioni dei due cursori in un'immagine. Trascinate per ruotarla. Il punto arancione mostra la vostra scelta."
+ ],
+ "Faraday efficiency at # °C": [
+  "Faraday-Wirkungsgrad bei # °C",
+  "Rendimento di Faraday a # °C"
+ ],
+ "From # °C to # °C the stack warms itself with its own losses. At # % load it takes # hours.": [
+  "Von # °C auf # °C erwärmt sich der Stack durch seine eigenen Verluste. Bei # % Last dauert es # Stunden.",
+  "Da # °C a # °C lo stack si scalda con le proprie perdite. Al # % del carico servono # ore."
+ ],
+ "Full load": [
+  "Volle Last",
+  "Pieno carico"
+ ],
+ "Good to know": [
+  "Hinweise",
+  "Note"
+ ],
+ "Guess first: is an electrolyzer most efficient at full power?": [
+  "Raten Sie zuerst: Ist ein Elektrolyseur bei voller Leistung am effizientesten?",
+  "Provate a indovinare: un elettrolizzatore è più efficiente a piena potenza?"
+ ],
+ "Heat capacity, stack and separator": [
+  "Wärmekapazität von Stack und Abscheider",
+  "Capacità termica di stack e separatore"
+ ],
+ "Heat loss by convection": [
+  "Wärmeverlust durch Konvektion",
+  "Perdita di calore per convezione"
+ ],
+ "Heat resistance of the separator": [
+  "Wärmewiderstand des Abscheiders",
+  "Resistenza termica del separatore"
+ ],
+ "Hours after the start": [
+  "Stunden nach dem Start",
+  "Ore dopo l'avvio"
+ ],
+ "Input": [
+  "Eingabe",
+  "Dato"
+ ],
+ "Input values and where they come from": [
+  "Eingabewerte und ihre Quellen",
+  "Dati di ingresso e fonti"
+ ],
+ "Lesson with code": [
+  "Lektion mit Code (Englisch)",
+  "Lezione con codice (inglese)"
+ ],
+ "LinkedIn": [
+  "=",
+  "="
+ ],
+ "Load": [
+  "Last",
+  "Carico"
+ ],
+ "Load, %": [
+  "Last, %",
+  "Carico, %"
+ ],
+ "No. This plant needs the least electricity per kilogram at about # % load. But below # % load it cools down and needs a heater.": [
+  "Nein. Diese Anlage braucht pro Kilogramm am wenigsten Strom bei etwa # % Last. Aber unter # % Last kühlt sie ab und braucht eine Heizung.",
+  "No. Questo impianto consuma meno elettricità per chilogrammo a circa il # % del carico. Ma sotto il # % si raffredda e ha bisogno di un riscaldatore."
+ ],
+ "Paper": [
+  "Arbeitspapier (Englisch)",
+  "Articolo (inglese)"
+ ],
+ "Parts of this page": [
+  "Teile dieser Seite",
+  "Parti di questa pagina"
+ ],
+ "Plant cost": [
+  "Anlagenkosten",
+  "Costo dell'impianto"
+ ],
+ "Play again": [
+  "Noch einmal",
+  "Ripeti"
+ ],
+ "Pressure and nominal current": [
+  "Druck und Nennstrom",
+  "Pressione e corrente nominale"
+ ],
+ "Prices": [
+  "Preise",
+  "Prezzi"
+ ],
+ "Programs": [
+  "Programme",
+  "Programmi"
+ ],
+ "Qi et al. (#)": [
+  "=",
+  "="
+ ],
+ "Rajat Kumar": [
+  "=",
+  "="
+ ],
+ "Rectifier and auxiliaries": [
+  "Gleichrichter und Nebenverbraucher",
+  "Raddrizzatore e ausiliari"
+ ],
+ "ResearchGate": [
+  "=",
+  "="
+ ],
+ "Source": [
+  "Quelle",
+  "Fonte"
+ ],
+ "Sources": [
+  "Quellen",
+  "Fonti"
+ ],
+ "Stack temperature": [
+  "Stacktemperatur",
+  "Temperatura dello stack"
+ ],
+ "Stack temperature, °C": [
+  "Stacktemperatur, °C",
+  "Temperatura dello stack, °C"
+ ],
+ "Surplus heat": [
+  "Überschüssige Wärme",
+  "Calore in eccesso"
+ ],
+ "Surplus heat, kW": [
+  "Überschüssige Wärme, kW",
+  "Calore in eccesso, kW"
+ ],
+ "Text, figures and code: MIT licence.": [
+  "Text, Bilder und Code: MIT-Lizenz.",
+  "Testo, figure e codice: licenza MIT."
+ ],
+ "The best point is # % load, not full power": [
+  "Der beste Punkt liegt bei # % Last, nicht bei voller Leistung",
+  "Il punto migliore è al # % del carico, non a piena potenza"
+ ],
+ "The voltage curve and the Faraday curve come from two sources and were not measured on the same stack. There were no measured plant data, so the plant results are not validated. Gas crossover is not modelled.": [
+  "Die Spannungskurve und die Faraday-Kurve stammen aus zwei Quellen und wurden nicht am selben Stack gemessen. Es gab keine Messdaten einer Anlage, daher sind die Ergebnisse nicht validiert. Der Gasübertritt durch die Membran ist nicht modelliert.",
+  "La curva di tensione e la curva di Faraday vengono da due fonti e non sono state misurate sullo stesso stack. Non c'erano dati misurati di un impianto, quindi i risultati non sono validati. Il passaggio di gas attraverso la membrana non è modellato."
+ ],
+ "This is an independent working paper. It is not peer reviewed and not a publication of the university.": [
+  "Dies ist ein eigenständiges Arbeitspapier. Es ist nicht von Fachleuten begutachtet und keine Veröffentlichung der Universität.",
+  "Questo è un documento di lavoro indipendente. Non ha avuto una revisione tra pari e non è una pubblicazione dell'università."
+ ],
+ "Try it": [
+  "Testen",
+  "Provate"
+ ],
+ "Try it yourself": [
+  "Probieren Sie es aus",
+  "Provate voi"
+ ],
+ "Turn once": [
+  "Einmal drehen",
+  "Ruota una volta"
+ ],
+ "Value": [
+  "Wert",
+  "Valore"
+ ],
+ "Voltage curve": [
+  "Spannungskurve",
+  "Curva di tensione"
+ ],
+ "What the model leaves out": [
+  "Was im Modell fehlt",
+  "Che cosa manca nel modello"
+ ],
+ "When does an alkaline electrolysis plant work best?": [
+  "Wann arbeitet eine alkalische Elektrolyse am besten?",
+  "Quando lavora meglio un impianto di elettrolisi alcalina?"
+ ],
+ "With electric heater": [
+  "Mit elektrischer Heizung",
+  "Con riscaldatore elettrico"
+ ],
+ "f1 = # mA²/cm⁴, f2 = #": [
+  "=",
+  "="
+ ],
+ "kWh per kg": [
+  "kWh pro kg",
+  "kWh per kg"
+ ],
+ "kWh per kg of hydrogen": [
+  "kWh pro kg Wasserstoff",
+  "kWh per kg di idrogeno"
+ ],
+ "own assumption": [
+  "eigene Annahme",
+  "ipotesi propria"
+ ]
+}

@@ -8,6 +8,8 @@
 
 **[Watch how it works in three steps](https://errajat060.github.io/energy-modelling-projects/#watch-alkaline-electrolysis-plant-balance)** · [Interactive hub with all projects and case studies](https://errajat060.github.io/energy-modelling-projects/hub/)
 
+**Read this study on one page:** [English](https://errajat060.github.io/alkaline-electrolysis-plant-balance/) · [Deutsch](https://errajat060.github.io/alkaline-electrolysis-plant-balance/de/) · [Italiano](https://errajat060.github.io/alkaline-electrolysis-plant-balance/it/). The page can also read itself aloud.
+
 **A real project on this topic:** [the electrolysis plant in Lingen](https://errajat060.github.io/energy-modelling-projects/hub/#case-lingen). It belongs to other companies. My case study has the published facts, sources and one calculation.
 
 [![Tests](https://github.com/errajat060/alkaline-electrolysis-plant-balance/actions/workflows/tests.yml/badge.svg)](https://github.com/errajat060/alkaline-electrolysis-plant-balance/actions/workflows/tests.yml)
