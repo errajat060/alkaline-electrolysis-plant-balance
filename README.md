@@ -92,7 +92,7 @@ Want to understand the calculation? The [lesson](LESSON.md) builds it up step by
 | Cold start at full load, h | 0.628 | 0.628 |  |  |
 | Lowest cost at 40 EUR/MWh and 4000 h, EUR/kg | 4.3696 |  | 4.3696 |  |
 
-An empty field means that the program was not used for this number. The [tests](tests) compare the programs after every change, GitHub runs them on Linux and Windows, and I ran them on a Mac.
+An empty field means that the program was not used for this number. The [tests](tests) compare the programs after every change, and GitHub runs them on Linux and Windows.
 
 ## Knowledge used in this project
 
