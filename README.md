@@ -13,7 +13,8 @@
 **A real project on this topic:** [the electrolysis plant in Lingen](https://errajat060.github.io/energy-modelling-projects/hub/#case-lingen). It belongs to other companies. My case study has the published facts, sources and one calculation.
 
 [![Tests](https://github.com/errajat060/alkaline-electrolysis-plant-balance/actions/workflows/tests.yml/badge.svg)](https://github.com/errajat060/alkaline-electrolysis-plant-balance/actions/workflows/tests.yml)
-[![Licence: MIT](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
+[![Code: MIT licence](https://img.shields.io/badge/code-MIT%20licence-green)](LICENSE)
+[![Texts and figures: ask first](https://img.shields.io/badge/texts%20and%20figures-ask%20first-6953DA)](LICENSE-CONTENT.md)
 [![Animated page](https://img.shields.io/badge/open-animated%20page-d9730d)](https://errajat060.github.io/alkaline-electrolysis-plant-balance/)
 [![Paper](https://img.shields.io/badge/paper-PDF-b31b1b)](paper/paper.pdf)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0009--8115--8099-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0009-8115-8099)
@@ -144,7 +145,7 @@ An empty field means that the program was not used for this number. The [tests](
 
 ## Data
 
-The CSV and JSON files in `results/` were produced by the programs in this repository and may be reused under the MIT licence. Input values taken from other people are cited where they are used; my own assumptions are marked as assumed in the tables of the paper.
+The CSV and JSON files in `results/` were produced by the programs in this repository. Please [ask me](../LICENSE-CONTENT.md) before you reuse them. Input values taken from other people are cited where they are used; my own assumptions are marked as assumed in the tables of the paper.
 
 ## Run it
 
@@ -191,8 +192,32 @@ See the section *Limitations* in the paper.
 ## Questions and thanks
 
 - **A question or a mistake?** [Open an issue](https://github.com/errajat060/alkaline-electrolysis-plant-balance/issues/new) or [write to me from my website](https://errajat060.github.io/energy-modelling-projects/#write).
-- **Was it useful?** A star helps other people find it. If you use a number, a figure or code, please cite it: GitHub shows "Cite this repository" on the right.
+- **Was it useful?** A star helps other people find it. You can cite a number with a link at any time. Please [ask me](LICENSE-CONTENT.md) before you reuse a figure, a text or the results. If you use the code, please cite it: GitHub shows "Cite this repository" on the right.
 
 ## Licence
 
-Code, text and figures: [MIT](LICENSE).
+Code: [MIT licence](LICENSE). Texts, figures and results: © Rajat Kumar, please [ask me first](LICENSE-CONTENT.md).
+
+<!-- licences -->
+<details>
+<summary>All licences used here, with links</summary>
+
+| What | Licence |
+|---|---|
+| My program code | [MIT](LICENSE) |
+| My texts, figures, papers and results | © Rajat Kumar, [ask me first](LICENSE-CONTENT.md) |
+| Python | [PSF licence](https://github.com/python/cpython/blob/main/LICENSE) |
+| NumPy | [BSD 3-Clause](https://github.com/numpy/numpy/blob/main/LICENSE.txt) |
+| SciPy | [BSD 3-Clause](https://github.com/scipy/scipy/blob/main/LICENSE.txt) |
+| pandas | [BSD 3-Clause](https://github.com/pandas-dev/pandas/blob/main/LICENSE) |
+| Matplotlib | [Matplotlib licence](https://github.com/matplotlib/matplotlib/blob/main/LICENSE/LICENSE) |
+| pytest | [MIT](https://github.com/pytest-dev/pytest/blob/main/LICENSE) |
+| Pillow | [MIT-CMU](https://github.com/python-pillow/Pillow/blob/main/LICENSE) |
+| openpyxl | [MIT](https://pypi.org/project/openpyxl/) |
+| JupyterLab | [BSD 3-Clause](https://github.com/jupyterlab/jupyterlab/blob/main/LICENSE) |
+| ipywidgets | [BSD 3-Clause](https://github.com/jupyter-widgets/ipywidgets/blob/main/LICENSE) |
+
+GAMS and MATLAB are commercial and not part of this repository. You need your own licence to run them.
+
+</details>
+<!-- /licences -->

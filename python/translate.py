@@ -128,7 +128,7 @@ def record(page, code, repo, here):
     me = {"@type": "Person", "name": "Rajat Kumar", "url": SITE + "energy-modelling-projects/", "affiliation": {"@type": "CollegeOrUniversity", "name": "BTU Cottbus-Senftenberg"}, "sameAs": ["https://orcid.org/0009-0009-8115-8099", "https://github.com/errajat060"]}
     code_url = "https://github.com/errajat060/" + repo
     data = {"@context": "https://schema.org", "@type": "Report", "name": title, "headline": title[:110], "description": text, "url": here, "image": image, "inLanguage": code, "datePublished": date, "author": me,
-            "creativeWorkStatus": "Working paper, not peer reviewed", "isAccessibleForFree": True, "license": code_url + "/blob/HEAD/LICENSE", "isBasedOn": {"@type": "SoftwareSourceCode", "name": repo, "codeRepository": code_url}}
+            "creativeWorkStatus": "Working paper, not peer reviewed", "isAccessibleForFree": True, "license": code_url + "/blob/HEAD/LICENSE-CONTENT.md", "isBasedOn": {"@type": "SoftwareSourceCode", "name": repo, "codeRepository": code_url}}
     tags = {"title": title, "author": "Kumar, Rajat", "author_institution": "BTU Cottbus-Senftenberg", "author_orcid": "0009-0009-8115-8099", "publication_date": date.replace("-", "/"), "language": code, "fulltext_html_url": here}
     return ('<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
             + "".join(f'<meta name="citation_{k}" content="{html.escape(v, quote=True)}">' for k, v in tags.items()))

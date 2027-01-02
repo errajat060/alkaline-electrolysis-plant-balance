@@ -7,4 +7,4 @@ Corrections and questions are welcome, also from beginners.
 3. Run `python -m pytest tests` before you open a pull request. The tests compare the Python, MATLAB and GAMS results.
 4. Give the source of every new input value.
 
-Contributions are published under the MIT licence of this repository.
+Contributed code is published under the MIT licence of this repository.

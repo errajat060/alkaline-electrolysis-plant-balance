@@ -60,4 +60,4 @@ Change the stack temperature to 60 °C with `plant(2350.0, 60.0)`. Does the elec
 
 ## Continue
 
-The full story with sources is in the [paper](paper/paper.pdf). To install the programs see the [setup guide](SETUP.md). Text and code: [MIT licence](LICENSE).
+The full story with sources is in the [paper](paper/paper.pdf). To install the programs see the [setup guide](SETUP.md). My code: [MIT licence](LICENSE). My texts, figures and results: © Rajat Kumar, please [ask me first](LICENSE-CONTENT.md).
