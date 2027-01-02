@@ -1,0 +1,49 @@
+component stack
+% Alkaline electrolyzer stack
+% Takes direct current, sets hydrogen free and gives its waste heat to the thermal port. The same equations as in python/model.py.
+
+nodes
+    p = foundation.electrical.electrical;    % +:left
+    n = foundation.electrical.electrical;    % -:left
+    H = foundation.thermal.thermal;          % H:right
+end
+
+outputs
+    h2 = {0, 'kg/s'};                        % H2:right
+end
+
+parameters
+    cells = {26, '1'};                       % Number of cells
+    area = {0.196, 'm^2'};                   % Electrode area of a cell
+    bar = {16, '1'};                         % Pressure in bar
+end
+
+variables
+    i = {2350*0.196, 'A'};                   % Current
+    v = {50, 'V'};                           % Stack voltage
+end
+
+branches
+    i : p.i -> n.i;
+end
+
+equations
+    let
+        t = value(H.T, 'K');
+        c = t - 273.15;
+        j = value(i/area, 'A/m^2');
+        water = 10^(8.07131 - 1730.63/(233.426 + c))*1.333224e-3;                                             % vapour pressure in bar
+        open = 1.5184 - 1.5421e-3*t + 9.523e-5*t*log(t) + 9.84e-8*t^2 + 8.314462*t/(2*96485.33)*1.5*log(bar - water);
+        ohm = (1.71e-4 - 1.96e-7*c)*j;
+        electrode = 0.16*log((-0.24 + 26.23/c + 139.88/c^2)*j + 1)/log(10);
+        share = 0.98*(j/10)^2/(250 + (j/10)^2);                                                               % part of the current that makes hydrogen
+        mol = share*value(cells, '1')*value(i, 'A')/(2*96485.33);
+    in
+        v == p.v - n.v;
+        v == cells*{open + ohm + electrode, 'V'};
+        h2 == {mol*2.01588e-3, 'kg/s'};
+        H.Q == {mol*2*96485.33*1.481, 'W'} - v*i;
+    end
+end
+
+end

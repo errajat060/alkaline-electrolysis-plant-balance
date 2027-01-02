@@ -1,0 +1,17 @@
+name: Simscape
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  simscape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: matlab-actions/setup-matlab@v3
+        with:
+          products: Simulink Simscape
+      - uses: matlab-actions/run-command@v3
+        with:
+          command: run("simscape/probe.m")
+      - run: split -C 3500 results/probe.txt part_; for f in part_*; do echo "::notice title=probe $f::$(sed ':a;N;$!ba;s/\n/%0A/g' $f)"; done
