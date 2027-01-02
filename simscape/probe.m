@@ -1,10 +1,13 @@
 load_system('fl_lib'); load_system('nesl_utility'); s = "";
-for b = ["fl_lib/Thermal/Thermal Elements" "fl_lib/Thermal/Thermal Sources" "fl_lib/Thermal/Thermal Sensors" "fl_lib/Electrical/Electrical Sources" "fl_lib/Electrical/Electrical Sensors" "fl_lib/Electrical/Electrical Elements"]
-  for c = string(find_system(char(b), 'SearchDepth', 1, 'Type', 'Block')).'
-    if c == b, continue, end
-    p = get_param(char(c), 'PortHandles'); d = string(fieldnames(get_param(char(c), 'DialogParameters')));
-    d = d(~endsWith(d, ["_unit" "_conf" "_specify" "_priority" "_prompt"]));
-    s = s + replace(c, newline, " ") + " L" + numel(p.LConn) + " R" + numel(p.RConn) + " : " + strjoin(d, ",") + newline;
+want = ["Thermal Elements" "Temperature Source" "DC Current Source" "Electrical Reference" "Solver Configuration" "PS-Simulink Converter"];
+for lib = ["fl_lib" "nesl_utility"]
+  for c = string(find_system(char(lib), 'LookUnderMasks', 'none', 'BlockType', 'SimscapeBlock')).'
+    if ~contains(c, want), continue, end
+    try d = string(fieldnames(get_param(char(c), 'ObjectParameters'))); catch, d = "?"; end
+    try m = string(get_param(char(c), 'MaskNames')).'; catch, m = "?"; end
+    try p = strjoin(string({get_param(char(c), 'PortHandles')}), ''); catch, p = ""; end
+    m = m(~endsWith(m, ["_unit" "_conf" "_specify" "_priority" "_prompt"]));
+    s = s + replace(c, newline, " ") + " : " + strjoin(m, ",") + "%0A";
   end
 end
-id = fopen('results/probe.txt', 'w'); fprintf(id, '%s', s); fclose(id);
+fprintf('::notice title=probe::%s\n', s);

@@ -1,17 +1,22 @@
 name: Simscape
 on: [push, workflow_dispatch]
 permissions:
-  contents: read
+  contents: write
 jobs:
   simscape:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
+      - run: sudo apt-get install -y -q xvfb > /dev/null; Xvfb :99 -screen 0 1920x1200x24 & echo "DISPLAY=:99" >> $GITHUB_ENV
       - uses: matlab-actions/setup-matlab@v3
         with:
           products: Simulink Simscape
       - uses: matlab-actions/run-command@v3
         with:
-          command: run("simscape/probe.m")
-      - run: split -C 3500 results/probe.txt part_; for f in part_*; do echo "::notice title=probe $f::$(sed ':a;N;$!ba;s/\n/%0A/g' $f)"; done
+          command: try, run("simscape/probe.m"), catch e, disp(e.message), end, try, run("simscape/plant.m"), catch e, r = e; while ~isempty(r.cause), r = r.cause{1}; end, fprintf("::error title=model::%s\n", replace(string(e.getReport("extended","hyperlinks","off")) + " || " + string(r.message), newline, "%0A")); exit(1), end
+      - name: Save the results
+        if: always()
+        run: |
+          git config user.name github-actions; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add simscape/*.slx simscape/*.png results/sim*.json || true; git status --short | head; git commit -qm "Save the Simscape results" && git push
