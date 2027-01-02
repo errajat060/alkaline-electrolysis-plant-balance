@@ -138,6 +138,7 @@ See the section *Limitations* in the paper.
 <!-- related -->
 ## Related projects
 
+- [One large electrolyzer or many small blocks on wind power?](https://github.com/errajat060/electrolyzer-blocks-wind-following)
 - [How does a PEM electrolyzer behave, from the cell to the plant?](https://github.com/errajat060/pem-electrolyzer-model)
 - [Can the waste heat of an electrolyzer warm homes?](https://github.com/errajat060/electrolyzer-waste-heat-district-energy)
 - [All my projects](https://github.com/errajat060/energy-modelling-projects)
