@@ -24,6 +24,8 @@
 [![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)](python)
 [![Matplotlib](https://img.shields.io/badge/Matplotlib-11557c)](python)
 [![MATLAB](https://img.shields.io/badge/MATLAB-e16737)](matlab)
+[![Simulink](https://img.shields.io/badge/Simulink-e16737)](simscape)
+[![Simscape](https://img.shields.io/badge/Simscape-e16737)](simscape)
 [![GAMS](https://img.shields.io/badge/GAMS-1f4e79)](gams)
 [![Solver: CONOPT](https://img.shields.io/badge/solver-CONOPT-6a4c93)](gams)
 [![Excel](https://img.shields.io/badge/Excel-217346)](results/calculator.xlsx)
@@ -88,6 +90,19 @@ This counts electricity only. Gas purity at low temperature and the wear from he
 can be reasons to keep a real plant warm.
 
 [simscape/parameters.csv](simscape/parameters.csv) lists all 27 values and says if they are published, calculated or assumed.
+
+### Simscape and Simulink skills used
+
+| Skill | Where to see it |
+|---|---|
+| Writing own components in the Simscape language | [stack](simscape/+alkaline/stack.ssc), [rectifier](simscape/+alkaline/rectifier.ssc) |
+| Connecting electric and heat networks in one model | [the picture above](figures/simscape_model.png) |
+| Heat storage, convection, radiation and conduction | library blocks, connected in [build_model.m](simscape/build_model.m) |
+| PI control in Simulink with limits and anti-windup | one controller for heating and cooling in [build_model.m](simscape/build_model.m) |
+| Building a model from a script, so that it can be repeated | [build_model.m](simscape/build_model.m) |
+| Running several cases from a script | eight loads and seven stop lengths in [run_cases.m](simscape/run_cases.m) |
+| Keeping all values in one table with their origin | [parameters.csv](simscape/parameters.csv), 27 values |
+| Checking the model against a second program | [test_simscape.py](tests/test_simscape.py) compares it with Python |
 
 ## One question, several programs
 
