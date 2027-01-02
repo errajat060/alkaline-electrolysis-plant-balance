@@ -6,7 +6,7 @@
 
 <a href="https://errajat060.github.io/energy-modelling-projects/#watch-alkaline-electrolysis-plant-balance"><img src="https://errajat060.github.io/energy-modelling-projects/scenes/alkaline-electrolysis-plant-balance.svg" width="560" alt="Moving drawing. From full load downwards the plant needs less electricity per kg. At very low load the stack cools down and needs a heater. The best point is 53 % load, with 53.2 kWh/kg."></a>
 
-**[Watch how it works in three steps](https://errajat060.github.io/energy-modelling-projects/#watch-alkaline-electrolysis-plant-balance)** · [Interactive hub with all projects and case studies](https://errajat060.github.io/energy-modelling-projects/hub/)
+**[Try it with your own numbers](https://errajat060.github.io/energy-modelling-projects/try/#alkaline-electrolysis-plant-balance)** · **[Watch how it works in three steps](https://errajat060.github.io/energy-modelling-projects/#watch-alkaline-electrolysis-plant-balance)** · [Interactive hub with all projects and case studies](https://errajat060.github.io/energy-modelling-projects/hub/)
 
 **Read this study on one page:** [English](https://errajat060.github.io/alkaline-electrolysis-plant-balance/) · [Deutsch](https://errajat060.github.io/alkaline-electrolysis-plant-balance/de/) · [Italiano](https://errajat060.github.io/alkaline-electrolysis-plant-balance/it/). The page can also read itself aloud.
 
