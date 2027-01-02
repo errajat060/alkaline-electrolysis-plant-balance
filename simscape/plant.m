@@ -19,7 +19,7 @@ add('nesl_utility/PS-Simulink Converter', 'to kg per s', [330 240 350 264], 'Uni
 add('simulink/Continuous/Integrator', 'hydrogen', [380 232 420 272]);
 add('simulink/Sinks/To Workspace', 'made', [380 320 440 350], 'VariableName', 'made', 'SaveFormat', 'Timeseries');
 wire = @(a, p, b, q) simscape.addConnection([model '/' a], p, [model '/' b], q);
-wire('rectifier', 'n', 'stack', 'p'); wire('rectifier', 'p', 'stack', 'n'); wire('ground', 'V', 'stack', 'n'); wire('solver', 'port', 'stack', 'n');
+wire('rectifier', 'p', 'stack', 'p'); wire('rectifier', 'n', 'stack', 'n'); wire('ground', 'V', 'stack', 'n'); wire('solver', 'port', 'stack', 'n');
 wire('stack', 'H', 'stack and separator', 'M');
 for b = ["air around the stack" "radiation" "separator wall"], wire('stack', 'H', char(b), 'A'); wire(char(b), 'B', 'room', 'A'); end
 add_line(model, 'stack/RConn2', 'to kg per s/LConn1', 'autorouting', 'on'); add_line(model, 'to kg per s/1', 'hydrogen/1'); add_line(model, 'hydrogen/1', 'made/1', 'autorouting', 'on');

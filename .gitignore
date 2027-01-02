@@ -6,3 +6,7 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 ~$*
+
+simscape/*_lib.slx
+slprj/
+*.slxc
