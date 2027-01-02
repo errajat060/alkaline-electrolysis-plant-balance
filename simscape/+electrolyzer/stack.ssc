@@ -21,10 +21,12 @@ end
 variables
     i = {2350*0.196, 'A'};                   % Current
     v = {50, 'V'};                           % Stack voltage
+    Q = {1000, 'W'};                         % Waste heat
 end
 
 branches
     i : p.i -> n.i;
+    Q : * -> H.Q;
 end
 
 equations
@@ -42,7 +44,7 @@ equations
         v == p.v - n.v;
         v == cells*{open + ohm + electrode, 'V'};
         h2 == {mol*2.01588e-3, 'kg/s'};
-        H.Q == {mol*2*96485.33*1.481, 'W'} - v*i;
+        Q == v*i - {mol*2*96485.33*1.481, 'W'};
     end
 end
 
