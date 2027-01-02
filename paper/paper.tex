@@ -4,9 +4,9 @@
 \lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,frame=single,rulecolor=\color{gray!50},commentstyle=\color{gray!80!black},upquote=true,showstringspaces=false}
 \emergencystretch=1.5em
 \title{Mass and energy balance of a small alkaline electrolysis plant}
-\author{\IEEEauthorblockN{Rajat Kumar}\IEEEauthorblockA{M.Sc. student in Power Engineering\\Brandenburg University of Technology Cottbus-Senftenberg, Germany\\Website: \url{https://errajat060.github.io/energy-modelling-projects/}\\Code: \url{https://github.com/errajat060/alkaline-electrolysis-plant-balance}\\ORCID: \url{https://orcid.org/0009-0009-8115-8099}\\27 December 2026}}
+\author{\IEEEauthorblockN{Rajat Kumar}\IEEEauthorblockA{M.Sc. student in Power Engineering\\Brandenburg University of Technology Cottbus-Senftenberg, Germany\\Website: \url{https://errajat060.github.io/energy-modelling-projects/}\\Code: \url{https://github.com/errajat060/alkaline-electrolysis-plant-balance}\\ORCID: \url{https://orcid.org/0009-0009-8115-8099}\\27 December 2026, revised 2 January 2027}}
 \begin{document}\maketitle
-\begin{abstract}A steady mass and energy balance is set up for an alkaline electrolysis plant of about 5 Nm\textsuperscript{3}/h, using a published voltage curve. At full load the plant needs 58.9 kWh of electricity per kilogram of hydrogen; without heating, the minimum would be 51.2 kWh/kg at 29 \% load. Below 53 \% load, however, the stack cannot hold 80 \textdegree C from its own losses. With an electric heater included, the best point is 53.2 kWh/kg at 53 \% load. At full load 4.4 kW, or 10.0 kWh per kilogram of hydrogen, leaves with the cooling water. The three programs Python, MATLAB and GAMS give the same results.\end{abstract}
+\begin{abstract}A steady mass and energy balance is set up for an alkaline electrolysis plant of about 5 Nm\textsuperscript{3}/h, using a published voltage curve. At full load the plant needs 58.9 kWh of electricity per kilogram of hydrogen; without heating, the minimum would be 51.2 kWh/kg at 29 \% load. Below 53 \% load, however, the stack cannot hold 80 \textdegree C from its own losses. With an electric heater included, the best point is 53.2 kWh/kg at 53 \% load. At full load 4.4 kW, or 10.0 kWh per kilogram of hydrogen, leaves with the cooling water. A physical network of the plant in Simscape shows that after a stop it takes less electricity to let the plant cool down and restart than to keep it hot: 0.6 instead of 9.0 kWh for a stop of four hours. The results were calculated with at least two programs.\end{abstract}
 \begin{IEEEkeywords}alkaline water electrolysis, mass balance, energy balance, waste heat, hydrogen\end{IEEEkeywords}
 \begingroup\renewcommand\thefootnote{}\footnotetext{Independent working paper, not peer reviewed. The question comes from the public list of topics at BTU Cottbus-Senftenberg. The paper is not a publication of the university, and the chairs named here have not reviewed it. AI tools helped with code and text.}\endgroup
 
@@ -22,6 +22,8 @@ The cell voltage at current density $i$ (A/m\textsuperscript{2}) and temperature
 with $U_\mathrm{rev}$ from the correlation of LeRoy et al. \cite{leroy} plus the Nernst term for pressure. The Faraday efficiency is $\eta_F = f_2\, i^2/(f_1 + i^2)$ with $i$ in mA/cm\textsuperscript{2}. Hydrogen production follows Faraday's law, $\dot n = \eta_F N A i/(2F)$. The energy balance of the stack is
 \begin{equation} P_\mathrm{DC} = 2F U_\mathrm{tn} \dot n + \dot Q_\mathrm{loss} + \dot Q_\mathrm{cool} \end{equation} with the thermoneutral voltage $U_\mathrm{tn} = 1.481$ V.
 A negative $\dot Q_\mathrm{cool}$ means that a heater is needed. Heat is lost by convection and radiation at the stack and through the separator wall. Water vapour in the gas is condensed and returned, so the feed water equals the water that is split. For warm-up, stack and separator are one heat capacity.
+The plant was also built as a network in Simscape (Fig.~\ref{fig:net}). Stack and rectifier are own components with the equations above. Heat storage, convection, radiation and the separator wall are library blocks, and a PI controller heats or cools to hold 80 \textdegree C.
+\begin{figure*}[t]\centering\includegraphics[width=0.9\textwidth]{../figures/simscape_model.png}\caption{The plant as a network in Simscape. Blue: electric. Orange: heat.}\label{fig:net}\end{figure*}
 \begin{table}[t]\centering\caption{Inputs of the plant model}\footnotesize\begin{adjustbox}{max width=\columnwidth}\begin{tabular}{lll}\toprule
 Quantity & Value & Origin \\ \midrule
 Cells, area & 26, 0.196 m\textsuperscript{2} & \cite{qi}, table C.4 \\
@@ -37,7 +39,7 @@ Plant cost per electrode area & 9000 EUR/m\textsuperscript{2} & assumed \\
 \bottomrule\end{tabular}\end{adjustbox}\end{table}
 
 \section{Results and Discussion}
-\begin{table}[t]\centering\caption{Balance per kilogram of hydrogen at 80 \textdegree C}\footnotesize\begin{adjustbox}{max width=\columnwidth}\begin{tabular}{lrr}\toprule
+\begin{table}[t]\centering\caption{Balance per kilogram of hydrogen at 80 \textdegree C}\label{tab:balance}\footnotesize\begin{adjustbox}{max width=\columnwidth}\begin{tabular}{lrr}\toprule
 Per kilogram of hydrogen & Half load & Full load \\ \midrule
 Cell voltage, V & 1.767 & 1.997 \\
 Faraday efficiency & 96.3 \% & 97.6 \% \\
@@ -48,27 +50,39 @@ Heat to cooling water, kWh & -0.9 & 10.0 \\
 Efficiency (HHV) & 74.5 \% & 66.8 \% \\
 \bottomrule\end{tabular}\end{adjustbox}\end{table}
 
-Table~II compares half and full load. The specific energy has a minimum of 51.2 kWh/kg at 29 \% load (Fig.~1). At lower load the stray currents, seen as a falling Faraday efficiency, cost more than the lower voltage saves. This figure does not include the heater, which matters below 53 \% load: there the losses are smaller than the heat that leaks to the surroundings (Fig.~2). In Fig.~2 this is the region where the stacked energy flows lie above the grid power. At 60 \textdegree C the limit falls to 33 \%. With half the heat leak it falls to 33 \% at 80 \textdegree C, so insulation widens the load range of a small plant directly.
+Table~\ref{tab:balance} compares half and full load. The specific energy has a minimum of 51.2 kWh/kg at 29 \% load (Fig.~\ref{fig:energy}). At lower load the stray currents, seen as a falling Faraday efficiency, cost more than the lower voltage saves. This figure does not include the heater, which matters below 53 \% load: there the losses are smaller than the heat that leaks to the surroundings (Fig.~\ref{fig:flows}). In Fig.~\ref{fig:flows} this is the region where the stacked energy flows lie above the grid power. At 60 \textdegree C the limit falls to 33 \%. With half the heat leak it falls to 33 \% at 80 \textdegree C, so insulation widens the load range of a small plant directly.
 
-If an electric heater supplies the missing heat, the picture changes: the lowest total demand is 53.2 kWh/kg at 53 \% load, exactly where the stack begins to keep itself warm (dashed line in Fig.~1). At 29 \% load the heater alone would need more than 10 kWh/kg.
-\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figures/fig1_energy.png}\caption{Electricity per kilogram of hydrogen at 80 \textdegree C, without and with an electric heater.}\end{figure}
-\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figures/fig2_energy_flows.png}\caption{Where the electricity goes. Left of the crossing point a heater has to close the gap.}\end{figure}
+If an electric heater supplies the missing heat, the picture changes: the lowest total demand is 53.2 kWh/kg at 53 \% load, exactly where the stack begins to keep itself warm (dashed line in Fig.~\ref{fig:energy}). At 29 \% load the heater alone would need more than 10 kWh/kg.
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figures/fig1_energy.png}\caption{Electricity per kilogram of hydrogen at 80 \textdegree C, without and with an electric heater.}\label{fig:energy}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figures/fig2_energy_flows.png}\caption{Where the electricity goes. Left of the crossing point a heater has to close the gap.}\label{fig:flows}\end{figure}
 
-A cold start from 25 \textdegree C to 80 \textdegree C takes 38 minutes at full current and 2.3 hours at 60 \% (Fig.~3).
+A cold start from 25 \textdegree C to 80 \textdegree C takes 38 minutes at full current and 2.3 hours at 60 \% (Fig.~\ref{fig:warm}).
 
 GAMS and Python were also used to find the current density with the lowest hydrogen cost at 5000 full-load hours. At the mean German day-ahead price of 2025, 89.3 EUR/MWh, it is 3698 A/m\textsuperscript{2} with 7.55 EUR/kg. With electricity at 40 EUR/MWh it rises to 5600 A/m\textsuperscript{2}: cheap power favours a small stack that is driven hard.
-\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figures/fig3_warm_up.png}\caption{Warm-up from 25 \textdegree C.}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figures/fig3_warm_up.png}\caption{Warm-up from 25 \textdegree C.}\label{fig:warm}\end{figure}
 
 The best current density depends strongly on the power price and on the running hours, so GAMS solved 20 combinations. At 40 EUR/MWh and 4000 hours the optimum is 6282 A/m\textsuperscript{2}; at 120 EUR/MWh and 8000 hours it is 2494 A/m\textsuperscript{2}. A plant that runs often on expensive power should be large and gently loaded. For the three cheapest cases with few hours the optimum sits at the limit of 8000 A/m\textsuperscript{2}, more than three times the nominal current, where the voltage curve is an extrapolation.
 
+\subsection*{Standby or Restart}
+\begin{table}[t]\centering\caption{After a stop: keep hot or restart at full load (Simscape)}\label{tab:standby}\footnotesize\begin{adjustbox}{max width=\columnwidth}\begin{tabular}{rrrrr}\toprule
+Stop & Temperature & Keep hot & Restart & Time to 80 \textdegree C \\
+h & \textdegree C & kWh & kWh & min \\ \midrule
+1 & 56.9 & 2.2 & 0.17 & 19 \\
+2 & 43.6 & 4.5 & 0.38 & 28 \\
+4 & 31.4 & 9.0 & 0.61 & 34 \\
+12 & 25.1 & 26.9 & 0.75 & 38 \\
+\bottomrule\end{tabular}\end{adjustbox}\end{table}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figures/fig4_standby.png}\caption{Extra electricity and restart time after a stop. Lines: Python. Circles: Simscape.}\label{fig:standby}\end{figure}
+When the power is off, a heater of 2.2 kW would keep the plant at 80 \textdegree C. The alternative is to let it cool and to restart at full load. The current, and with it the hydrogen, is then the same as in a hot plant, but the cold stack needs a higher voltage. Table~\ref{tab:standby} and Fig.~\ref{fig:standby} compare both. The restart always needs far less electricity, because at full load the stack makes more heat than it loses. This heat first warms the stack instead of the cooling water. The price is time: up to 38 minutes pass until 80 \textdegree C is reached again.
+
 \section{Verification}
-The mass balance (water in = hydrogen + oxygen) closes to rounding. Python and MATLAB agree for all twelve load points within a relative difference of $10^{-6}$. The GAMS optimum and the Python grid search differ by less than 2 A/m\textsuperscript{2} and $10^{-5}$ EUR/kg. The cold start was solved a second time with the MATLAB solver ode45, which adapts its time step. Its warm-up times agree with the fixed steps in Python within 0.5 \%. The tests in the repository repeat these comparisons.
+The mass balance (water in = hydrogen + oxygen) closes to rounding. Python and MATLAB agree for all twelve load points within a relative difference of $10^{-6}$. The GAMS optimum and the Python grid search differ by less than 2 A/m\textsuperscript{2} and $10^{-5}$ EUR/kg. The cold start was solved a second time with the MATLAB solver ode45, which adapts its time step. Its warm-up times agree with the fixed steps in Python within 0.5 \%. The Simscape network agrees with Python for eight loads: power and hydrogen within 0.01 \%, heating and cooling within 10 W. For standby and restart the two differ by at most 0.01 kWh in the restart energy and about one minute in the restart time. Both use the same stack equations, so this checks the programs, not the plant. The tests in the repository repeat these comparisons.
 \section{Limitations}
-The voltage curve and the Faraday curve come from two different sources and were not measured on the same stack. No measured plant data were available, so the plant results are not validated. The vapour pressure of pure water is used instead of that of 31 \% KOH, gas crossover is not modelled, and the cost per electrode area is an assumption. The absolute costs should therefore be read as an example.
+The voltage curve and the Faraday curve come from two different sources and were not measured on the same stack. No measured plant data were available, so the plant results are not validated. The vapour pressure of pure water is used instead of that of 31 \% KOH, gas crossover is not modelled, and the cost per electrode area is an assumption. The comparison of standby and restart counts electricity only. Gas purity at low temperature and the wear from heating and cooling are left out, and the Faraday efficiency for 80 \textdegree C is used at all temperatures. The absolute costs should therefore be read as an example.
 \section{Conclusion}
-The balance answers the question for a 5 Nm\textsuperscript{3}/h plant. Electricity demand is lowest near 29 \% load, but the stack only keeps itself warm above 53 \%. With an electric heater included, this limit is also the point of lowest total demand, 53.2 kWh/kg. The two numbers together define the useful load range of a small plant, and better insulation is the simplest way to widen it.
+The balance answers the question for a 5 Nm\textsuperscript{3}/h plant. Electricity demand is lowest near 29 \% load, but the stack only keeps itself warm above 53 \%. With an electric heater included, this limit is also the point of lowest total demand, 53.2 kWh/kg. The two numbers together define the useful load range of a small plant, and better insulation is the simplest way to widen it. For stops, the electricity use alone speaks for letting the plant cool down.
 \section*{Code and Data}
-All code, input data and results are in the repository named above under the MIT licence. Software: Python 3 with NumPy, SciPy (HiGHS solver), pandas and Matplotlib; MATLAB R2026b; GAMS 55 with a demo licence. 
+All code, input data and results are in the repository named above under the MIT licence. Software: Python 3 with NumPy, SciPy (HiGHS solver), pandas and Matplotlib; MATLAB R2026b with Simulink and Simscape; GAMS 55 with a demo licence. 
 \begin{thebibliography}{99}
 \bibitem{btutet} BTU Cottbus-Senftenberg, Chair of Thermal Energy Technology (2026). List of topics (in German), page dated 26.03.2026. [Online]. Available: \url{https://www.b-tu.de/fg-thermische-energietechnik/lehre/abschlussarbeiten}
 \bibitem{ulleberg} O. Ulleberg, ``Modeling of advanced alkaline electrolyzers: a system simulation approach,'' \textit{International Journal of Hydrogen Energy}, vol. 28, pp. 21--33, 2003, doi: \href{https://doi.org/10.1016/s0360-3199(02)00033-2}{\nolinkurl{10.1016/s0360-3199(02)00033-2}}.
@@ -90,6 +104,9 @@ All code, input data and results are in the repository named above under the MIT
 \lstinputlisting[language=Matlab]{../matlab/model.m}
 \subsection{Further study}
 \lstinputlisting[language=Matlab]{../matlab/explore.m}
+
+\section{Simscape Code}
+\lstinputlisting[language=Matlab]{../simscape/+alkaline/stack.ssc}
 
 \section{GAMS Code}
 \subsection{Main model}

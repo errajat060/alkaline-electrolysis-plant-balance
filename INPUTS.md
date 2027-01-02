@@ -14,4 +14,6 @@ The values stand in [python/model.py](python/model.py). "Own assumption" means t
 | Heat loss by convection | 8 W/(m² K) | own assumption |
 | Plant cost | 9000 EUR per m² of electrode | own assumption |
 
+The Simscape model reads its values from [simscape/parameters.csv](simscape/parameters.csv), which lists the origin of every value.
+
 All references of the study are in the [README](README.md#thanks-to-the-authors-this-work-relies-on) and in the [paper](paper/paper.pdf).

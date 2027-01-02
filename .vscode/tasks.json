@@ -43,6 +43,12 @@
       "problemMatcher": []
     },
     {
+      "label": "Simscape: build and run",
+      "type": "shell",
+      "command": "matlab -batch \"cd simscape; build_model; run_cases\"",
+      "problemMatcher": []
+    },
+    {
       "label": "Compare Python, MATLAB and GAMS",
       "type": "process",
       "command": "${command:python.interpreterPath}",

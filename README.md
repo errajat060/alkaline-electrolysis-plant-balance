@@ -61,8 +61,33 @@ Want to understand the calculation? The [lesson](LESSON.md) builds it up step by
 - Full load needs 58.9 kWh/kg; the best point, heater included, is 53.2 kWh/kg at 53 % load
 - Below 53 % load the stack needs a heater to stay at 80 °C
 - At full load 10.0 kWh of heat per kg hydrogen leaves with the cooling water
+- After a stop it is cheaper to let the plant cool down than to keep it hot: a 4-hour stop costs 0.6 kWh instead of 9.0 kWh
 
 ![Main result](figures/fig2_energy_flows.png)
+
+## The plant in Simscape: keep it hot or let it cool?
+
+![Simscape model](figures/simscape_model.png)
+
+Blue lines are electric, orange lines carry heat. The stack and the rectifier are [my own Simscape components](simscape/+alkaline).
+Heat storage, convection, radiation and the separator wall are blocks from the Simscape library. A Simulink PI controller
+heats or cools to hold 80 °C.
+
+![Standby or restart](figures/fig4_standby.png)
+
+| Length of the stop | Temperature after the stop | Keep hot with a heater | Extra electricity for a restart | Time until 80 °C |
+|---:|---:|---:|---:|---:|
+| 1 h | 57 °C | 2.2 kWh | 0.17 kWh | 19 min |
+| 4 h | 31 °C | 9.0 kWh | 0.61 kWh | 34 min |
+| 12 h | 25 °C | 26.9 kWh | 0.75 kWh | 38 min |
+
+At full load the stack makes more heat than it loses. During a restart this heat warms the stack instead of the cooling water.
+The extra electricity only covers the higher voltage of a cold stack. Simscape and Python agree within 0.01 kWh and about one minute.
+
+This counts electricity only. Gas purity at low temperature and the wear from heating and cooling are left out, and they
+can be reasons to keep a real plant warm.
+
+[simscape/parameters.csv](simscape/parameters.csv) lists all 27 values and says if they are published, calculated or assumed.
 
 ## One question, several programs
 
@@ -72,6 +97,8 @@ Want to understand the calculation? The [lesson](LESSON.md) builds it up step by
 | Python (Matplotlib) | [python/run_all.py](python/run_all.py), [python/animate.py](python/animate.py) | figures and animation |
 | MATLAB R2026b | [matlab/model.m](matlab/model.m) | independent calculation |
 | MATLAB R2026b | [matlab/explore.m](matlab/explore.m) | cold start solved with ode45 |
+| Simulink and Simscape R2026b | [simscape](simscape) | the plant as a physical network: part load, standby, restart |
+| Python (SciPy) | [python/standby.py](python/standby.py) | standby or restart, calculated a second time |
 | GAMS 55 | [gams/model.gms](gams/model.gms) | optimization |
 | GAMS 55 | [gams/explore.gms](gams/explore.gms) | 20 combinations of power price and running hours |
 | Excel | [results/calculator.xlsx](results/calculator.xlsx) | change an input, see the result, no code needed |
@@ -89,7 +116,7 @@ Want to understand the calculation? The [lesson](LESSON.md) builds it up step by
 | Result | Python | MATLAB | GAMS | Excel |
 |---|---|---|---|---|
 | Electricity at full load, kWh/kg | 58.930 | 58.930 |  | 58.930 |
-| Cold start at full load, h | 0.628 | 0.628 |  |  |
+| Cold start at full load, h | 0.628 | 0.628 (Simscape 0.628) |  |  |
 | Lowest cost at 40 EUR/MWh and 4000 h, EUR/kg | 4.3696 |  | 4.3696 |  |
 
 An empty field means that the program was not used for this number. The [tests](tests) compare the programs after every change, and GitHub runs them on Linux and Windows.
@@ -98,7 +125,7 @@ An empty field means that the program was not used for this number. The [tests](
 
 **Engineering and economics:** thermodynamics and electrochemistry of electrolysis, mass and energy balances, heat transfer, differential equations, nonlinear optimization, cost analysis.
 
-**Software:** Python, NumPy, SciPy, pandas, Matplotlib, Jupyter, MATLAB, GAMS, Excel, LaTeX, Git and GitHub Actions.
+**Software:** Python, NumPy, SciPy, pandas, Matplotlib, Jupyter, MATLAB, Simulink, Simscape (own components), GAMS, Excel, LaTeX, Git and GitHub Actions.
 
 ## Data
 
@@ -114,7 +141,7 @@ python python/reading_page.py
 python -m pytest tests
 ```
 
-In MATLAB run `matlab/model.m` and `matlab/explore.m`; no toolbox is needed. In GAMS open the folder `gams` and run the two `.gms` files; the free demo licence is enough. New to these programs? The [setup guide](SETUP.md) explains every step.
+In MATLAB run `matlab/model.m` and `matlab/explore.m`; no toolbox is needed. For the Simscape model, run `build_model` and `run_cases` in the folder `simscape`, then `python python/standby.py` for the figure. This needs Simulink and Simscape. In GAMS open the folder `gams` and run the two `.gms` files; the free demo licence is enough. New to these programs? The [setup guide](SETUP.md) explains every step.
 
 ## Where the question comes from
 

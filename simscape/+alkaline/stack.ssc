@@ -1,0 +1,71 @@
+component stack
+% Alkaline electrolyzer stack
+% Voltage curve of Qi et al. (2022), reversible voltage of LeRoy et al. (1980)
+% and Faraday efficiency of Cantisani et al. (2022). Heat above the
+% thermoneutral voltage goes to the thermal port.
+% Same equations as python/model.py.
+
+outputs
+    h2 = {0, 'kg/s'};                       % H2:right
+end
+nodes
+    p = foundation.electrical.electrical;   % +:left
+    n = foundation.electrical.electrical;   % -:left
+    H = foundation.thermal.thermal;         % H:right
+end
+
+parameters
+    cells = {26, '1'};                      % Number of cells
+    area = {0.196, 'm^2'};                  % Electrode area of one cell
+    r1 = {1.71e-4, 'Ohm*m^2'};              % Resistance
+    r2 = {-1.96e-7, 'Ohm*m^2/K'};           % Resistance, change per degree
+    s = {0.16, 'V'};                        % Overvoltage
+    t1 = {-0.24, 'm^2/A'};                  % Overvoltage, constant part
+    t2 = {26.23, '1'};                      % Overvoltage, part with 1/T (T in degC)
+    t3 = {139.88, '1'};                     % Overvoltage, part with 1/T^2 (T in degC)
+    f1 = {250, '1'};                        % Faraday efficiency, mA^2/cm^4
+    f2 = {0.98, '1'};                       % Faraday efficiency, limit
+    pressure = {16, 'bar'};                 % Pressure
+    U_tn = {1.481, 'V'};                    % Thermoneutral voltage
+end
+
+variables
+    i = {0, 'A'};                           % Stack current
+    v = {35, 'V'};                          % Stack voltage
+    Q = {0, 'W'};                           % Heat flow into the thermal port
+end
+variables (ExternalAccess = observe)
+    efficiency = {0, '1'};                  % Faraday efficiency
+    heat = {0, 'W'};                        % Heat produced
+end
+
+branches
+    i : p.i -> n.i;
+    Q : H.Q -> *;
+end
+
+equations
+    assert(area > 0)
+    assert(cells > 0)
+    let
+        R = 8.314462;
+        F = 96485.33;
+        k = value(H.T, 'K');
+        t = k - 273.15;                                     % degC
+        j = if i > 0, value(i, 'A')/value(area, 'm^2') else 0 end;   % A/m^2
+        pw = 10^(8.07131 - 1730.63/(233.426 + t))*1.333224e-3;       % bar
+        u_rev = 1.5184 - 1.5421e-3*k + 9.523e-5*k*log(k) + 9.84e-8*k^2 ...
+            + R*k/(2*F)*1.5*log(value(pressure, 'bar') - pw);
+        ohm = (value(r1, 'Ohm*m^2') + value(r2, 'Ohm*m^2/K')*t)*j;
+        act = value(s, 'V')*log10((value(t1, 'm^2/A') + t2/t + t3/t^2)*j + 1);
+        j2 = (j/10)^2;                                      % (mA/cm^2)^2
+    in
+        v == cells*{u_rev + ohm + act, 'V'};
+        efficiency == f2*j2/(f1 + j2);
+        heat == v*i - efficiency*cells*i*U_tn;
+        h2 == efficiency*cells*i*{2.01588e-3/(2*F), 'kg/(s*A)'};
+    end
+    Q == -heat;
+    v == p.v - n.v;
+end
+end

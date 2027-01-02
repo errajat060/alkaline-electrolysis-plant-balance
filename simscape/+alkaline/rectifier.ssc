@@ -1,0 +1,23 @@
+component rectifier
+% Ideal rectifier
+% Feeds the stack with a given current. Losses are added in run_cases.m.
+
+inputs
+    u = {0, 'A'};                           % I:left
+end
+nodes
+    p = foundation.electrical.electrical;   % +:right
+    n = foundation.electrical.electrical;   % -:right
+end
+variables
+    i = {0, 'A'};                           % Current into the stack
+    v = {35, 'V'};                          % Voltage
+end
+branches
+    i : n.i -> p.i;
+end
+equations
+    v == p.v - n.v;
+    i == u;
+end
+end

@@ -1,0 +1,28 @@
+name,value,unit,component,origin,note
+cells,26,1,Stack,published,Qi et al. (2022) table C.4
+area,0.196,m^2,Stack,published,Qi et al. (2022) table C.4
+r1,1.71e-4,Ohm*m^2,Stack,published,Qi et al. (2022) table C.5
+r2,-1.96e-7,Ohm*m^2/K,Stack,published,Qi et al. (2022) table C.5
+s,0.16,V,Stack,published,Qi et al. (2022) table C.5
+t1,-0.24,m^2/A,Stack,published,Qi et al. (2022) table C.5
+t2,26.23,1,Stack,published,Qi et al. (2022) table C.5
+t3,139.88,1,Stack,published,Qi et al. (2022) table C.5
+f1,250,1,Stack,published,Cantisani et al. (2022). Value for 80 °C used at all temperatures
+f2,0.98,1,Stack,published,Cantisani et al. (2022). Value for 80 °C used at all temperatures
+pressure,16,bar,Stack,assumed,Operating pressure. Kept during a stop
+U_tn,1.481,V,Stack,published,Thermoneutral voltage of water at 25 °C
+nominal_current,460.6,A,Rectifier,calculated,2350 A/m2 (assumed) times the electrode area
+heat_capacity,266000,J/K,Stack and separator,published,120 and 146 kJ/K from Qi et al. (2022) table C.4
+surface,1.1,m^2,Stack surface,assumed,Outer surface of the stack
+convection,8,W/(m^2*K),Stack surface,assumed,Natural convection in still air
+radiation,4.5362992e-8,W/(m^2*K^4),Stack surface,calculated,Emissivity 0.8 (assumed) times the Stefan-Boltzmann constant
+separator,0.04,K/W,Separator wall,published,Qi et al. (2022) table C.4
+ambient,298.15,K,Surroundings,assumed,25 °C
+temperature_set,353.15,K,Control,assumed,Setpoint 80 °C
+start_temperature,353.15,K,Stack and separator,assumed,Warm plant at the start
+cooler_max,8000,W,Control,assumed,Largest cooling power. Full load needs 4.4 kW
+heater_max,3000,W,Control,assumed,Largest heating power. Standby needs 2.2 kW
+Kp,3000,W/K,Control,calculated,Chosen for a well damped loop with the heat capacity above
+Ki,10,W/(K*s),Control,calculated,Chosen for a well damped loop with the heat capacity above
+rectifier,0.95,1,Electricity use,assumed,Efficiency of the rectifier
+auxiliaries,0.03,1,Electricity use,assumed,Pumps and control as a share of the DC power
